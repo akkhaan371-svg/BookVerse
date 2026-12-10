@@ -1,0 +1,2139 @@
+{
+  "source": "lib/mock/mock_books.dart",
+  "category_count": 30,
+  "book_count": 180,
+  "categories": [
+    {
+      "id": 1,
+      "name": "Novels",
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "name": "Fiction",
+      "display_order": 2
+    },
+    {
+      "id": 3,
+      "name": "Mystery",
+      "display_order": 3
+    },
+    {
+      "id": 4,
+      "name": "Thriller",
+      "display_order": 4
+    },
+    {
+      "id": 5,
+      "name": "Romance",
+      "display_order": 5
+    },
+    {
+      "id": 6,
+      "name": "Fantasy",
+      "display_order": 6
+    },
+    {
+      "id": 7,
+      "name": "Science Fiction",
+      "display_order": 7
+    },
+    {
+      "id": 8,
+      "name": "Islamic Studies",
+      "display_order": 8
+    },
+    {
+      "id": 9,
+      "name": "Quran",
+      "display_order": 9
+    },
+    {
+      "id": 10,
+      "name": "Hadith",
+      "display_order": 10
+    },
+    {
+      "id": 11,
+      "name": "Seerah",
+      "display_order": 11
+    },
+    {
+      "id": 12,
+      "name": "Philosophy",
+      "display_order": 12
+    },
+    {
+      "id": 13,
+      "name": "Psychology",
+      "display_order": 13
+    },
+    {
+      "id": 14,
+      "name": "Self-Help",
+      "display_order": 14
+    },
+    {
+      "id": 15,
+      "name": "History",
+      "display_order": 15
+    },
+    {
+      "id": 16,
+      "name": "Biography",
+      "display_order": 16
+    },
+    {
+      "id": 17,
+      "name": "Science",
+      "display_order": 17
+    },
+    {
+      "id": 18,
+      "name": "Biology",
+      "display_order": 18
+    },
+    {
+      "id": 19,
+      "name": "Chemistry",
+      "display_order": 19
+    },
+    {
+      "id": 20,
+      "name": "Physics",
+      "display_order": 20
+    },
+    {
+      "id": 21,
+      "name": "Mathematics",
+      "display_order": 21
+    },
+    {
+      "id": 22,
+      "name": "Computer Science",
+      "display_order": 22
+    },
+    {
+      "id": 23,
+      "name": "Programming",
+      "display_order": 23
+    },
+    {
+      "id": 24,
+      "name": "Business",
+      "display_order": 24
+    },
+    {
+      "id": 25,
+      "name": "Economics",
+      "display_order": 25
+    },
+    {
+      "id": 26,
+      "name": "Poetry",
+      "display_order": 26
+    },
+    {
+      "id": 27,
+      "name": "Children's Books",
+      "display_order": 27
+    },
+    {
+      "id": 28,
+      "name": "Education",
+      "display_order": 28
+    },
+    {
+      "id": 29,
+      "name": "Health",
+      "display_order": 29
+    },
+    {
+      "id": 30,
+      "name": "Travel",
+      "display_order": 30
+    }
+  ],
+  "books": [
+    {
+      "id": "BV001",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "summary": "Elizabeth Bennet trades sharp words with the proud Mr Darcy in a witty study of manners, money and first impressions in Regency England.",
+      "cover_ref": "assets/covers/bv001.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 1
+    },
+    {
+      "id": "BV002",
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "summary": "An orphaned governess with a fierce sense of self-respect finds love and a dark secret at Thornfield Hall.",
+      "cover_ref": "assets/covers/bv002.jpg",
+      "price": 7.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 1
+    },
+    {
+      "id": "BV003",
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë",
+      "summary": "A stormy tale of Heathcliff and Catherine whose passion and revenge echo across two generations on the Yorkshire moors.",
+      "cover_ref": "assets/covers/bv003.jpg",
+      "price": 6.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 1
+    },
+    {
+      "id": "BV004",
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "summary": "Young Pip rises from the Kent marshes to London society, learning hard lessons about ambition, loyalty and gratitude.",
+      "cover_ref": "assets/covers/bv004.jpg",
+      "price": 7.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 1
+    },
+    {
+      "id": "BV005",
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "summary": "Tolstoy contrasts Anna's doomed love affair with Levin's search for meaning in a panoramic portrait of Russian life.",
+      "cover_ref": "assets/covers/bv005.jpg",
+      "price": 9.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 1
+    },
+    {
+      "id": "BV006",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "summary": "Nick Carraway watches the mysterious Jay Gatsby chase an old love amid the glitter and emptiness of 1920s Long Island.",
+      "cover_ref": "assets/covers/bv006.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 1
+    },
+    {
+      "id": "BV007",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "summary": "Scout Finch sees her father defend a Black man falsely accused in a small Alabama town, and learns about courage and prejudice.",
+      "cover_ref": "assets/covers/bv007.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 2
+    },
+    {
+      "id": "BV008",
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "summary": "A shepherd boy travels from Andalusia to the Egyptian desert in search of treasure and discovers what it means to follow a dream.",
+      "cover_ref": "assets/covers/bv008.jpg",
+      "price": 10.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 2
+    },
+    {
+      "id": "BV009",
+      "title": "The Kite Runner",
+      "author": "Khaled Hosseini",
+      "summary": "Amir returns to a changed Afghanistan to atone for betraying his childhood friend Hassan.",
+      "cover_ref": "assets/covers/bv009.jpg",
+      "price": 12.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 2
+    },
+    {
+      "id": "BV010",
+      "title": "Things Fall Apart",
+      "author": "Chinua Achebe",
+      "summary": "Okonkwo, a proud Igbo leader, struggles as colonial rule and missionaries transform his community.",
+      "cover_ref": "assets/covers/bv010.jpg",
+      "price": 10.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 2
+    },
+    {
+      "id": "BV011",
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway",
+      "summary": "An ageing Cuban fisherman battles a giant marlin far out in the Gulf Stream in this short, powerful novel.",
+      "cover_ref": "assets/covers/bv011.jpg",
+      "price": 8.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 2
+    },
+    {
+      "id": "BV012",
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "summary": "Two migrant workers share a dream of owning land during the Great Depression, until tragedy intervenes.",
+      "cover_ref": "assets/covers/bv012.jpg",
+      "price": 8.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 2
+    },
+    {
+      "id": "BV013",
+      "title": "The Hound of the Baskervilles",
+      "author": "Arthur Conan Doyle",
+      "summary": "Sherlock Holmes and Dr Watson investigate a legendary spectral hound haunting the Baskerville family on Dartmoor.",
+      "cover_ref": "assets/covers/bv013.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 3
+    },
+    {
+      "id": "BV014",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "summary": "Twelve classic cases, including 'A Scandal in Bohemia' and 'The Red-Headed League', solved by the world's most famous detective.",
+      "cover_ref": "assets/covers/bv014.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 3
+    },
+    {
+      "id": "BV015",
+      "title": "The Mysterious Affair at Styles",
+      "author": "Agatha Christie",
+      "summary": "Hercule Poirot's first case: the poisoning of a wealthy widow at an English country house.",
+      "cover_ref": "assets/covers/bv015.jpg",
+      "price": 6.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 3
+    },
+    {
+      "id": "BV016",
+      "title": "The Murder of Roger Ackroyd",
+      "author": "Agatha Christie",
+      "summary": "A village doctor narrates Poirot's investigation into a murder whose solution became one of crime fiction's most famous twists.",
+      "cover_ref": "assets/covers/bv016.jpg",
+      "price": 7.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 3
+    },
+    {
+      "id": "BV017",
+      "title": "And Then There Were None",
+      "author": "Agatha Christie",
+      "summary": "Ten strangers are lured to an island and, one by one, begin to die according to a sinister nursery rhyme.",
+      "cover_ref": "assets/covers/bv017.jpg",
+      "price": 9.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 3
+    },
+    {
+      "id": "BV018",
+      "title": "The Moonstone",
+      "author": "Wilkie Collins",
+      "summary": "A sacred Indian diamond vanishes from an English country house in one of the earliest detective novels.",
+      "cover_ref": "assets/covers/bv018.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 3
+    },
+    {
+      "id": "BV019",
+      "title": "The Thirty-Nine Steps",
+      "author": "John Buchan",
+      "summary": "Richard Hannay is caught up in a spy plot on the eve of the First World War and flees across the Scottish moors.",
+      "cover_ref": "assets/covers/bv019.jpg",
+      "price": 5.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 4
+    },
+    {
+      "id": "BV020",
+      "title": "The Da Vinci Code",
+      "author": "Dan Brown",
+      "summary": "Symbologist Robert Langdon follows a trail of clues hidden in art after a murder at the Louvre.",
+      "cover_ref": "assets/covers/bv020.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 4
+    },
+    {
+      "id": "BV021",
+      "title": "Gone Girl",
+      "author": "Gillian Flynn",
+      "summary": "When Amy Dunne disappears on her anniversary, her husband becomes the prime suspect in a twisting psychological thriller.",
+      "cover_ref": "assets/covers/bv021.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 4
+    },
+    {
+      "id": "BV022",
+      "title": "The Girl with the Dragon Tattoo",
+      "author": "Stieg Larsson",
+      "summary": "A journalist and a brilliant hacker investigate a decades-old disappearance within a powerful Swedish family.",
+      "cover_ref": "assets/covers/bv022.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 4
+    },
+    {
+      "id": "BV023",
+      "title": "The Bourne Identity",
+      "author": "Robert Ludlum",
+      "summary": "A man pulled from the sea with no memory discovers he is being hunted by assassins.",
+      "cover_ref": "assets/covers/bv023.jpg",
+      "price": 11.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 4
+    },
+    {
+      "id": "BV024",
+      "title": "Rebecca",
+      "author": "Daphne du Maurier",
+      "summary": "A young bride arrives at Manderley and finds herself haunted by the memory of her husband's first wife.",
+      "cover_ref": "assets/covers/bv024.jpg",
+      "price": 10.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 4
+    },
+    {
+      "id": "BV025",
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "summary": "Anne Elliot meets Captain Wentworth again, eight years after being persuaded to refuse his proposal.",
+      "cover_ref": "assets/covers/bv025.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV026",
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "summary": "Sisters Elinor and Marianne Dashwood face love and heartbreak with very different temperaments.",
+      "cover_ref": "assets/covers/bv026.jpg",
+      "price": 6.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV027",
+      "title": "Emma",
+      "author": "Jane Austen",
+      "summary": "Clever, confident Emma Woodhouse meddles in her neighbours' love lives and misreads her own heart.",
+      "cover_ref": "assets/covers/bv027.jpg",
+      "price": 6.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV028",
+      "title": "North and South",
+      "author": "Elizabeth Gaskell",
+      "summary": "Margaret Hale clashes with mill owner John Thornton in an industrial northern English town.",
+      "cover_ref": "assets/covers/bv028.jpg",
+      "price": 7.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV029",
+      "title": "The Notebook",
+      "author": "Nicholas Sparks",
+      "summary": "An elderly man reads a love story from a faded notebook to a woman in a nursing home.",
+      "cover_ref": "assets/covers/bv029.jpg",
+      "price": 10.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV030",
+      "title": "Me Before You",
+      "author": "Jojo Moyes",
+      "summary": "Louisa Clark takes a job caring for Will Traynor and their unlikely bond changes both their lives.",
+      "cover_ref": "assets/covers/bv030.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 5
+    },
+    {
+      "id": "BV031",
+      "title": "The Hobbit",
+      "author": "J. R. R. Tolkien",
+      "summary": "Bilbo Baggins leaves his comfortable hole to help thirteen dwarves reclaim their mountain from the dragon Smaug.",
+      "cover_ref": "assets/covers/bv031.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 6
+    },
+    {
+      "id": "BV032",
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "summary": "Dorothy is swept by a cyclone to the land of Oz and journeys along the yellow brick road to find her way home.",
+      "cover_ref": "assets/covers/bv032.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 6
+    },
+    {
+      "id": "BV033",
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin",
+      "summary": "The young wizard Ged unleashes a shadow upon the world and must hunt it across the islands of Earthsea.",
+      "cover_ref": "assets/covers/bv033.jpg",
+      "price": 10.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 6
+    },
+    {
+      "id": "BV034",
+      "title": "The Lion, the Witch and the Wardrobe",
+      "author": "C. S. Lewis",
+      "summary": "Four siblings step through a wardrobe into Narnia, a land frozen in winter by the White Witch.",
+      "cover_ref": "assets/covers/bv034.jpg",
+      "price": 9.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 6
+    },
+    {
+      "id": "BV035",
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss",
+      "summary": "Kvothe recounts his journey from travelling performer to legendary figure at a university of arcane arts.",
+      "cover_ref": "assets/covers/bv035.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 6
+    },
+    {
+      "id": "BV036",
+      "title": "Mistborn: The Final Empire",
+      "author": "Brandon Sanderson",
+      "summary": "A street thief joins a crew planning to overthrow an immortal emperor using a magic fuelled by metals.",
+      "cover_ref": "assets/covers/bv036.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 6
+    },
+    {
+      "id": "BV037",
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "summary": "Victor Frankenstein brings a creature to life and is pursued by the consequences of his ambition.",
+      "cover_ref": "assets/covers/bv037.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 7
+    },
+    {
+      "id": "BV038",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "summary": "A Victorian inventor travels to the year 802,701 and discovers the fate of humanity.",
+      "cover_ref": "assets/covers/bv038.jpg",
+      "price": 4.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 7
+    },
+    {
+      "id": "BV039",
+      "title": "The War of the Worlds",
+      "author": "H. G. Wells",
+      "summary": "Martians land in the English countryside and humanity faces a technologically superior enemy.",
+      "cover_ref": "assets/covers/bv039.jpg",
+      "price": 5.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 7
+    },
+    {
+      "id": "BV040",
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "summary": "Paul Atreides is drawn into a struggle for the desert world Arrakis, the only source of the precious spice.",
+      "cover_ref": "assets/covers/bv040.jpg",
+      "price": 14.49,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 7
+    },
+    {
+      "id": "BV041",
+      "title": "Foundation",
+      "author": "Isaac Asimov",
+      "summary": "Mathematician Hari Seldon predicts the fall of the Galactic Empire and plans to shorten the dark age that follows.",
+      "cover_ref": "assets/covers/bv041.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 7
+    },
+    {
+      "id": "BV042",
+      "title": "Nineteen Eighty-Four",
+      "author": "George Orwell",
+      "summary": "Winston Smith quietly rebels against a totalitarian state that watches every citizen and rewrites history.",
+      "cover_ref": "assets/covers/bv042.jpg",
+      "price": 9.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 7
+    },
+    {
+      "id": "BV043",
+      "title": "Purification of the Heart",
+      "author": "Hamza Yusuf (translator)",
+      "summary": "A translation and commentary on a classical poem describing the spiritual diseases of the heart and their cures.",
+      "cover_ref": "assets/covers/bv043.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 8
+    },
+    {
+      "id": "BV044",
+      "title": "Don't Be Sad",
+      "author": "Aaidh ibn Abdullah al-Qarni",
+      "summary": "Short reflections drawing on the Quran, hadith and poetry to help readers overcome worry and despair.",
+      "cover_ref": "assets/covers/bv044.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 8
+    },
+    {
+      "id": "BV045",
+      "title": "The Fundamentals of Tawheed",
+      "author": "Abu Ameenah Bilal Philips",
+      "summary": "An introduction to Islamic monotheism and its categories, written for students and new readers.",
+      "cover_ref": "assets/covers/bv045.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 8
+    },
+    {
+      "id": "BV046",
+      "title": "Fortress of the Muslim",
+      "author": "Sa'id ibn Wahf al-Qahtani",
+      "summary": "A pocket collection of supplications from the Quran and Sunnah for everyday situations.",
+      "cover_ref": "assets/covers/bv046.jpg",
+      "price": 4.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 8
+    },
+    {
+      "id": "BV047",
+      "title": "Reclaim Your Heart",
+      "author": "Yasmin Mogahed",
+      "summary": "Essays on freeing the heart from unhealthy attachments and finding peace through faith.",
+      "cover_ref": "assets/covers/bv047.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 8
+    },
+    {
+      "id": "BV048",
+      "title": "The Revival of the Religious Sciences (Selections)",
+      "author": "Imam al-Ghazali",
+      "summary": "Selected books from al-Ghazali's major work on worship, character and the inner life.",
+      "cover_ref": "assets/covers/bv048.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 8
+    },
+    {
+      "id": "BV049",
+      "title": "The Noble Quran",
+      "author": "Muhammad Muhsin Khan & Muhammad Taqi-ud-Din al-Hilali",
+      "summary": "Arabic text with a widely distributed English translation of the meanings and brief explanatory notes.",
+      "cover_ref": "assets/covers/bv049.jpg",
+      "price": 19.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 9
+    },
+    {
+      "id": "BV050",
+      "title": "The Clear Quran",
+      "author": "Dr. Mustafa Khattab",
+      "summary": "A contemporary English translation of the meanings of the Quran, written for clarity and readability.",
+      "cover_ref": "assets/covers/bv050.jpg",
+      "price": 17.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 9
+    },
+    {
+      "id": "BV051",
+      "title": "The Meaning of the Glorious Koran",
+      "author": "Marmaduke Pickthall",
+      "summary": "Pickthall's 1930 English rendering of the meanings of the Quran, one of the earliest by a Muslim translator.",
+      "cover_ref": "assets/covers/bv051.jpg",
+      "price": 9.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 9
+    },
+    {
+      "id": "BV052",
+      "title": "The Holy Qur'an: Text, Translation and Commentary",
+      "author": "Abdullah Yusuf Ali",
+      "summary": "Arabic text alongside Yusuf Ali's English translation and extensive footnote commentary, first published in the 1930s.",
+      "cover_ref": "assets/covers/bv052.jpg",
+      "price": 18.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 9
+    },
+    {
+      "id": "BV053",
+      "title": "Tafsir Ibn Kathir (Abridged)",
+      "author": "Ibn Kathir",
+      "summary": "An abridged English edition of Ibn Kathir's classical commentary, explaining verses through other verses and hadith.",
+      "cover_ref": "assets/covers/bv053.jpg",
+      "price": 49.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 9
+    },
+    {
+      "id": "BV054",
+      "title": "Al-Quran al-Karim — Arabic Mushaf",
+      "author": "Uthmani script edition",
+      "summary": "The Arabic text of the Quran in the Uthmani script, laid out page by page for recitation.",
+      "cover_ref": "assets/covers/bv054.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 9
+    },
+    {
+      "id": "BV055",
+      "title": "Sahih al-Bukhari",
+      "author": "Imam Muhammad al-Bukhari",
+      "summary": "The most widely respected collection of authentic hadith, organised by topic from faith to manners.",
+      "cover_ref": "assets/covers/bv055.jpg",
+      "price": 59.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 10
+    },
+    {
+      "id": "BV056",
+      "title": "Sahih Muslim",
+      "author": "Imam Muslim ibn al-Hajjaj",
+      "summary": "A major collection of authentic hadith, valued for its careful arrangement of narrations.",
+      "cover_ref": "assets/covers/bv056.jpg",
+      "price": 54.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 10
+    },
+    {
+      "id": "BV057",
+      "title": "Riyad as-Salihin",
+      "author": "Imam an-Nawawi",
+      "summary": "'The Gardens of the Righteous' — verses and hadith on character, worship and conduct, arranged in short chapters.",
+      "cover_ref": "assets/covers/bv057.jpg",
+      "price": 19.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 10
+    },
+    {
+      "id": "BV058",
+      "title": "An-Nawawi's Forty Hadith",
+      "author": "Imam an-Nawawi",
+      "summary": "Forty-two concise hadith that summarise core principles of Islam, often memorised by students.",
+      "cover_ref": "assets/covers/bv058.jpg",
+      "price": 4.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 10
+    },
+    {
+      "id": "BV059",
+      "title": "Bulugh al-Maram",
+      "author": "Ibn Hajar al-Asqalani",
+      "summary": "A compact collection of hadith relating to Islamic rulings, studied widely in seminaries.",
+      "cover_ref": "assets/covers/bv059.jpg",
+      "price": 24.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 10
+    },
+    {
+      "id": "BV060",
+      "title": "Al-Adab al-Mufrad",
+      "author": "Imam Muhammad al-Bukhari",
+      "summary": "Al-Bukhari's collection of hadith on manners: kindness to parents, neighbours, guests and children.",
+      "cover_ref": "assets/covers/bv060.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 10
+    },
+    {
+      "id": "BV061",
+      "title": "The Sealed Nectar",
+      "author": "Safiur Rahman Mubarakpuri",
+      "summary": "An award-winning biography of the Prophet Muhammad ﷺ, from his early life in Makkah to his passing in Madinah.",
+      "cover_ref": "assets/covers/bv061.jpg",
+      "price": 15.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 11
+    },
+    {
+      "id": "BV062",
+      "title": "When the Moon Split",
+      "author": "Safiur Rahman Mubarakpuri",
+      "summary": "A shorter, accessible biography of the Prophet ﷺ adapted for general readers.",
+      "cover_ref": "assets/covers/bv062.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 11
+    },
+    {
+      "id": "BV063",
+      "title": "Muhammad: His Life Based on the Earliest Sources",
+      "author": "Martin Lings",
+      "summary": "A beautifully written narrative of the Prophet's life drawn from early Arabic sources.",
+      "cover_ref": "assets/covers/bv063.jpg",
+      "price": 16.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 11
+    },
+    {
+      "id": "BV064",
+      "title": "Stories of the Prophets",
+      "author": "Ibn Kathir",
+      "summary": "Accounts of the prophets from Adam to Jesus, drawn from the Quran and classical narrations.",
+      "cover_ref": "assets/covers/bv064.jpg",
+      "price": 14.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 11
+    },
+    {
+      "id": "BV065",
+      "title": "In the Footsteps of the Prophet",
+      "author": "Tariq Ramadan",
+      "summary": "A reflective biography highlighting the spiritual and ethical lessons of the Prophet's life.",
+      "cover_ref": "assets/covers/bv065.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 11
+    },
+    {
+      "id": "BV066",
+      "title": "The Life of Muhammad",
+      "author": "Muhammad Husayn Haykal",
+      "summary": "An influential twentieth-century Egyptian biography of the Prophet ﷺ, translated into English.",
+      "cover_ref": "assets/covers/bv066.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 11
+    },
+    {
+      "id": "BV067",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "summary": "Private notes of a Roman emperor on duty, mortality and keeping a calm mind.",
+      "cover_ref": "assets/covers/bv067.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 12
+    },
+    {
+      "id": "BV068",
+      "title": "The Republic",
+      "author": "Plato",
+      "summary": "Socrates and his companions ask what justice is and imagine an ideal city ruled by philosopher-kings.",
+      "cover_ref": "assets/covers/bv068.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 12
+    },
+    {
+      "id": "BV069",
+      "title": "Nicomachean Ethics",
+      "author": "Aristotle",
+      "summary": "Aristotle's study of virtue, character and what it means to live a good life.",
+      "cover_ref": "assets/covers/bv069.jpg",
+      "price": 7.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 12
+    },
+    {
+      "id": "BV070",
+      "title": "Beyond Good and Evil",
+      "author": "Friedrich Nietzsche",
+      "summary": "Nietzsche challenges traditional morality and the assumptions of earlier philosophers.",
+      "cover_ref": "assets/covers/bv070.jpg",
+      "price": 6.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 12
+    },
+    {
+      "id": "BV071",
+      "title": "The Incoherence of the Philosophers",
+      "author": "Imam al-Ghazali",
+      "summary": "Al-Ghazali's famous critique of the Aristotelian philosophers of his time.",
+      "cover_ref": "assets/covers/bv071.jpg",
+      "price": 18.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 12
+    },
+    {
+      "id": "BV072",
+      "title": "Sophie's World",
+      "author": "Jostein Gaarder",
+      "summary": "A teenage girl receives mysterious letters that guide her through the history of Western philosophy.",
+      "cover_ref": "assets/covers/bv072.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 12
+    },
+    {
+      "id": "BV073",
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "summary": "A Nobel laureate explains the two systems that drive how we think, and the biases that mislead us.",
+      "cover_ref": "assets/covers/bv073.jpg",
+      "price": 15.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 13
+    },
+    {
+      "id": "BV074",
+      "title": "Man's Search for Meaning",
+      "author": "Viktor E. Frankl",
+      "summary": "A psychiatrist reflects on surviving Nazi concentration camps and on finding purpose in suffering.",
+      "cover_ref": "assets/covers/bv074.jpg",
+      "price": 9.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 13
+    },
+    {
+      "id": "BV075",
+      "title": "Influence: The Psychology of Persuasion",
+      "author": "Robert B. Cialdini",
+      "summary": "Six principles of persuasion, from reciprocity to scarcity, explained with research and examples.",
+      "cover_ref": "assets/covers/bv075.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 13
+    },
+    {
+      "id": "BV076",
+      "title": "Emotional Intelligence",
+      "author": "Daniel Goleman",
+      "summary": "Why self-awareness, empathy and self-control can matter as much as IQ.",
+      "cover_ref": "assets/covers/bv076.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 13
+    },
+    {
+      "id": "BV077",
+      "title": "Quiet",
+      "author": "Susan Cain",
+      "summary": "An exploration of introverts and how a culture that rewards talking undervalues quiet strengths.",
+      "cover_ref": "assets/covers/bv077.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 13
+    },
+    {
+      "id": "BV078",
+      "title": "The Interpretation of Dreams",
+      "author": "Sigmund Freud",
+      "summary": "Freud's landmark book proposing that dreams express hidden wishes.",
+      "cover_ref": "assets/covers/bv078.jpg",
+      "price": 7.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 13
+    },
+    {
+      "id": "BV079",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "summary": "A practical framework for building good habits and breaking bad ones through small, consistent changes.",
+      "cover_ref": "assets/covers/bv079.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 14
+    },
+    {
+      "id": "BV080",
+      "title": "The 7 Habits of Highly Effective People",
+      "author": "Stephen R. Covey",
+      "summary": "Seven principles for personal and professional effectiveness, from being proactive to 'sharpening the saw'.",
+      "cover_ref": "assets/covers/bv080.jpg",
+      "price": 15.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 14
+    },
+    {
+      "id": "BV081",
+      "title": "How to Win Friends and Influence People",
+      "author": "Dale Carnegie",
+      "summary": "Timeless advice on making people feel valued, handling disagreement and leading with kindness.",
+      "cover_ref": "assets/covers/bv081.jpg",
+      "price": 10.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 14
+    },
+    {
+      "id": "BV082",
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "summary": "Why the ability to focus without distraction is rare and valuable, and how to train it.",
+      "cover_ref": "assets/covers/bv082.jpg",
+      "price": 14.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 14
+    },
+    {
+      "id": "BV083",
+      "title": "The Power of Habit",
+      "author": "Charles Duhigg",
+      "summary": "The science of the cue–routine–reward loop and how individuals and organisations change.",
+      "cover_ref": "assets/covers/bv083.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 14
+    },
+    {
+      "id": "BV084",
+      "title": "As a Man Thinketh",
+      "author": "James Allen",
+      "summary": "A short classic essay arguing that our thoughts shape our character and circumstances.",
+      "cover_ref": "assets/covers/bv084.jpg",
+      "price": 3.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 14
+    },
+    {
+      "id": "BV085",
+      "title": "The Muqaddimah",
+      "author": "Ibn Khaldun",
+      "summary": "Ibn Khaldun's fourteenth-century introduction to history, exploring how societies rise and decline.",
+      "cover_ref": "assets/covers/bv085.jpg",
+      "price": 21.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 15
+    },
+    {
+      "id": "BV086",
+      "title": "Sapiens: A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "summary": "A sweeping account of how Homo sapiens came to dominate the planet.",
+      "cover_ref": "assets/covers/bv086.jpg",
+      "price": 17.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 15
+    },
+    {
+      "id": "BV087",
+      "title": "Guns, Germs, and Steel",
+      "author": "Jared Diamond",
+      "summary": "Why did some societies conquer others? Diamond argues that geography and environment shaped history.",
+      "cover_ref": "assets/covers/bv087.jpg",
+      "price": 16.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 15
+    },
+    {
+      "id": "BV088",
+      "title": "Lost Islamic History",
+      "author": "Firas Alkhateeb",
+      "summary": "An accessible overview of Islamic civilisation from the Prophet's time to the modern era.",
+      "cover_ref": "assets/covers/bv088.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 15
+    },
+    {
+      "id": "BV089",
+      "title": "The Silk Roads",
+      "author": "Peter Frankopan",
+      "summary": "World history retold from the perspective of the trade routes connecting East and West.",
+      "cover_ref": "assets/covers/bv089.jpg",
+      "price": 18.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 15
+    },
+    {
+      "id": "BV090",
+      "title": "The Decline and Fall of the Roman Empire (Vol. 1)",
+      "author": "Edward Gibbon",
+      "summary": "The first volume of Gibbon's monumental history of the Roman Empire's long decline.",
+      "cover_ref": "assets/covers/bv090.jpg",
+      "price": 8.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 15
+    },
+    {
+      "id": "BV091",
+      "title": "The Autobiography of Malcolm X",
+      "author": "Malcolm X with Alex Haley",
+      "summary": "Malcolm X's own account of his transformation, his journey to Makkah and his fight for justice.",
+      "cover_ref": "assets/covers/bv091.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 16
+    },
+    {
+      "id": "BV092",
+      "title": "Long Walk to Freedom",
+      "author": "Nelson Mandela",
+      "summary": "Mandela's autobiography, from childhood to 27 years in prison and the end of apartheid.",
+      "cover_ref": "assets/covers/bv092.jpg",
+      "price": 15.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 16
+    },
+    {
+      "id": "BV093",
+      "title": "I Am Malala",
+      "author": "Malala Yousafzai",
+      "summary": "The story of the girl from the Swat Valley who stood up for education and survived an assassination attempt.",
+      "cover_ref": "assets/covers/bv093.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 16
+    },
+    {
+      "id": "BV094",
+      "title": "The Autobiography of Benjamin Franklin",
+      "author": "Benjamin Franklin",
+      "summary": "Franklin recounts his rise from printer's apprentice to scientist, writer and statesman.",
+      "cover_ref": "assets/covers/bv094.jpg",
+      "price": 5.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 16
+    },
+    {
+      "id": "BV095",
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "summary": "The authorised biography of Apple's co-founder, based on more than forty interviews with Jobs.",
+      "cover_ref": "assets/covers/bv095.jpg",
+      "price": 18.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 16
+    },
+    {
+      "id": "BV096",
+      "title": "The Diary of a Young Girl",
+      "author": "Anne Frank",
+      "summary": "The diary of a Jewish teenager hiding with her family in Amsterdam during the Second World War.",
+      "cover_ref": "assets/covers/bv096.jpg",
+      "price": 9.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 16
+    },
+    {
+      "id": "BV097",
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "summary": "Hawking explains the Big Bang, black holes and the nature of time for general readers.",
+      "cover_ref": "assets/covers/bv097.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 17
+    },
+    {
+      "id": "BV098",
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "summary": "Sagan's journey through the history of science and our place in the universe.",
+      "cover_ref": "assets/covers/bv098.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 17
+    },
+    {
+      "id": "BV099",
+      "title": "Silent Spring",
+      "author": "Rachel Carson",
+      "summary": "The book that warned the world about pesticides and helped launch the environmental movement.",
+      "cover_ref": "assets/covers/bv099.jpg",
+      "price": 12.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 17
+    },
+    {
+      "id": "BV100",
+      "title": "The Structure of Scientific Revolutions",
+      "author": "Thomas S. Kuhn",
+      "summary": "Kuhn's influential argument that science advances through paradigm shifts.",
+      "cover_ref": "assets/covers/bv100.jpg",
+      "price": 14.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 17
+    },
+    {
+      "id": "BV101",
+      "title": "Astrophysics for People in a Hurry",
+      "author": "Neil deGrasse Tyson",
+      "summary": "Short, lively chapters on the big ideas of astrophysics.",
+      "cover_ref": "assets/covers/bv101.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 17
+    },
+    {
+      "id": "BV102",
+      "title": "Book of Optics (Selections)",
+      "author": "Ibn al-Haytham",
+      "summary": "Selections from the eleventh-century work that pioneered experimental methods in the study of light and vision.",
+      "cover_ref": "assets/covers/bv102.jpg",
+      "price": 19.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 17
+    },
+    {
+      "id": "BV103",
+      "title": "On the Origin of Species",
+      "author": "Charles Darwin",
+      "summary": "Darwin's 1859 work presenting evidence for evolution by natural selection.",
+      "cover_ref": "assets/covers/bv103.jpg",
+      "price": 7.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 18
+    },
+    {
+      "id": "BV104",
+      "title": "The Selfish Gene",
+      "author": "Richard Dawkins",
+      "summary": "A gene-centred view of evolution that popularised ideas about how behaviour evolves.",
+      "cover_ref": "assets/covers/bv104.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 18
+    },
+    {
+      "id": "BV105",
+      "title": "The Gene: An Intimate History",
+      "author": "Siddhartha Mukherjee",
+      "summary": "The story of the gene, from Mendel's peas to modern gene editing.",
+      "cover_ref": "assets/covers/bv105.jpg",
+      "price": 17.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 18
+    },
+    {
+      "id": "BV106",
+      "title": "The Immortal Life of Henrietta Lacks",
+      "author": "Rebecca Skloot",
+      "summary": "How cells taken without consent from one woman transformed medical research.",
+      "cover_ref": "assets/covers/bv106.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 18
+    },
+    {
+      "id": "BV107",
+      "title": "The Double Helix",
+      "author": "James D. Watson",
+      "summary": "A personal account of the race to discover the structure of DNA.",
+      "cover_ref": "assets/covers/bv107.jpg",
+      "price": 11.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 18
+    },
+    {
+      "id": "BV108",
+      "title": "Campbell Biology",
+      "author": "Lisa A. Urry et al.",
+      "summary": "A widely used university textbook covering cells, genetics, evolution and ecology.",
+      "cover_ref": "assets/covers/bv108.jpg",
+      "price": 59.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 18
+    },
+    {
+      "id": "BV109",
+      "title": "The Disappearing Spoon",
+      "author": "Sam Kean",
+      "summary": "True stories of madness, love and discovery behind the elements of the periodic table.",
+      "cover_ref": "assets/covers/bv109.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 19
+    },
+    {
+      "id": "BV110",
+      "title": "Napoleon's Buttons",
+      "author": "Penny Le Couteur & Jay Burreson",
+      "summary": "Seventeen molecules that changed history, from spices to nylon.",
+      "cover_ref": "assets/covers/bv110.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 19
+    },
+    {
+      "id": "BV111",
+      "title": "The Chemical History of a Candle",
+      "author": "Michael Faraday",
+      "summary": "Faraday's famous Christmas lectures explaining chemistry through a single burning candle.",
+      "cover_ref": "assets/covers/bv111.jpg",
+      "price": 4.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 19
+    },
+    {
+      "id": "BV112",
+      "title": "Chemistry: The Central Science",
+      "author": "Theodore L. Brown et al.",
+      "summary": "A standard general chemistry textbook for first-year university students.",
+      "cover_ref": "assets/covers/bv112.jpg",
+      "price": 58.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 19
+    },
+    {
+      "id": "BV113",
+      "title": "Uncle Tungsten",
+      "author": "Oliver Sacks",
+      "summary": "Oliver Sacks remembers a boyhood fascinated by metals, minerals and chemical experiments.",
+      "cover_ref": "assets/covers/bv113.jpg",
+      "price": 12.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 19
+    },
+    {
+      "id": "BV114",
+      "title": "The Elements",
+      "author": "Theodore Gray",
+      "summary": "A photographic tour of every element in the periodic table.",
+      "cover_ref": "assets/covers/bv114.jpg",
+      "price": 24.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 19
+    },
+    {
+      "id": "BV115",
+      "title": "Six Easy Pieces",
+      "author": "Richard P. Feynman",
+      "summary": "Six accessible chapters from Feynman's celebrated physics lectures.",
+      "cover_ref": "assets/covers/bv115.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 20
+    },
+    {
+      "id": "BV116",
+      "title": "Relativity: The Special and General Theory",
+      "author": "Albert Einstein",
+      "summary": "Einstein's own explanation of relativity for readers without advanced mathematics.",
+      "cover_ref": "assets/covers/bv116.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 20
+    },
+    {
+      "id": "BV117",
+      "title": "The Elegant Universe",
+      "author": "Brian Greene",
+      "summary": "An introduction to superstring theory and the search for a unified theory of physics.",
+      "cover_ref": "assets/covers/bv117.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 20
+    },
+    {
+      "id": "BV118",
+      "title": "Seven Brief Lessons on Physics",
+      "author": "Carlo Rovelli",
+      "summary": "Seven short essays on relativity, quantum mechanics and the structure of the cosmos.",
+      "cover_ref": "assets/covers/bv118.jpg",
+      "price": 9.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 20
+    },
+    {
+      "id": "BV119",
+      "title": "Mathematical Principles of Natural Philosophy",
+      "author": "Isaac Newton",
+      "summary": "Newton's Principia, which set out the laws of motion and universal gravitation.",
+      "cover_ref": "assets/covers/bv119.jpg",
+      "price": 9.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 20
+    },
+    {
+      "id": "BV120",
+      "title": "Fundamentals of Physics",
+      "author": "Halliday, Resnick & Walker",
+      "summary": "A classic university physics textbook covering mechanics to modern physics.",
+      "cover_ref": "assets/covers/bv120.jpg",
+      "price": 64.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 20
+    },
+    {
+      "id": "BV121",
+      "title": "Euclid's Elements",
+      "author": "Euclid",
+      "summary": "The foundational geometry text that shaped mathematical teaching for over two thousand years.",
+      "cover_ref": "assets/covers/bv121.jpg",
+      "price": 7.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 21
+    },
+    {
+      "id": "BV122",
+      "title": "The Compendious Book on Calculation (Al-Jabr)",
+      "author": "Muhammad ibn Musa al-Khwarizmi",
+      "summary": "The ninth-century treatise that gave algebra its name.",
+      "cover_ref": "assets/covers/bv122.jpg",
+      "price": 15.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 21
+    },
+    {
+      "id": "BV123",
+      "title": "How to Solve It",
+      "author": "George Pólya",
+      "summary": "A classic guide to mathematical problem solving through understanding, planning and reviewing.",
+      "cover_ref": "assets/covers/bv123.jpg",
+      "price": 12.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 21
+    },
+    {
+      "id": "BV124",
+      "title": "Fermat's Enigma",
+      "author": "Simon Singh",
+      "summary": "The story of the 350-year quest to prove Fermat's Last Theorem.",
+      "cover_ref": "assets/covers/bv124.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 21
+    },
+    {
+      "id": "BV125",
+      "title": "The Joy of x",
+      "author": "Steven Strogatz",
+      "summary": "A friendly tour of mathematics from numbers to calculus in short chapters.",
+      "cover_ref": "assets/covers/bv125.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 21
+    },
+    {
+      "id": "BV126",
+      "title": "Calculus: Early Transcendentals",
+      "author": "James Stewart",
+      "summary": "A widely used calculus textbook for university courses.",
+      "cover_ref": "assets/covers/bv126.jpg",
+      "price": 62.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 21
+    },
+    {
+      "id": "BV127",
+      "title": "Introduction to Algorithms",
+      "author": "Cormen, Leiserson, Rivest & Stein",
+      "summary": "The standard reference on algorithms and data structures, known simply as 'CLRS'.",
+      "cover_ref": "assets/covers/bv127.jpg",
+      "price": 69.99,
+      "access_type": "orderOnly",
+      "featured": true,
+      "category_id": 22
+    },
+    {
+      "id": "BV128",
+      "title": "Structure and Interpretation of Computer Programs",
+      "author": "Harold Abelson & Gerald Jay Sussman",
+      "summary": "A classic MIT text on abstraction and computation, openly available online under a Creative Commons licence.",
+      "cover_ref": "assets/covers/bv128.jpg",
+      "price": 29.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 22
+    },
+    {
+      "id": "BV129",
+      "title": "Code: The Hidden Language of Computer Hardware and Software",
+      "author": "Charles Petzold",
+      "summary": "From Morse code to microprocessors, an approachable explanation of how computers really work.",
+      "cover_ref": "assets/covers/bv129.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 22
+    },
+    {
+      "id": "BV130",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "author": "Stuart Russell & Peter Norvig",
+      "summary": "The leading university textbook on artificial intelligence.",
+      "cover_ref": "assets/covers/bv130.jpg",
+      "price": 74.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 22
+    },
+    {
+      "id": "BV131",
+      "title": "Computer Networking: A Top-Down Approach",
+      "author": "James F. Kurose & Keith W. Ross",
+      "summary": "A popular networking textbook that starts from applications and works down to the physical layer.",
+      "cover_ref": "assets/covers/bv131.jpg",
+      "price": 64.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 22
+    },
+    {
+      "id": "BV132",
+      "title": "Operating System Concepts",
+      "author": "Silberschatz, Galvin & Gagne",
+      "summary": "The 'dinosaur book' covering processes, memory, storage and security.",
+      "cover_ref": "assets/covers/bv132.jpg",
+      "price": 66.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 22
+    },
+    {
+      "id": "BV133",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "summary": "Principles and examples for writing readable, maintainable code.",
+      "cover_ref": "assets/covers/bv133.jpg",
+      "price": 17.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 23
+    },
+    {
+      "id": "BV134",
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt & David Thomas",
+      "summary": "Practical advice on becoming a more effective and adaptable programmer.",
+      "cover_ref": "assets/covers/bv134.jpg",
+      "price": 18.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 23
+    },
+    {
+      "id": "BV135",
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "summary": "A modern introduction to programming with JavaScript, freely readable online.",
+      "cover_ref": "assets/covers/bv135.jpg",
+      "price": 14.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 23
+    },
+    {
+      "id": "BV136",
+      "title": "Automate the Boring Stuff with Python",
+      "author": "Al Sweigart",
+      "summary": "Practical Python programming for beginners, freely readable online under a Creative Commons licence.",
+      "cover_ref": "assets/covers/bv136.jpg",
+      "price": 15.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 23
+    },
+    {
+      "id": "BV137",
+      "title": "Flutter in Action",
+      "author": "Eric Windmill",
+      "summary": "A hands-on guide to building mobile apps with Flutter and Dart.",
+      "cover_ref": "assets/covers/bv137.jpg",
+      "price": 19.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 23
+    },
+    {
+      "id": "BV138",
+      "title": "Head First Java",
+      "author": "Kathy Sierra & Bert Bates",
+      "summary": "A visual, brain-friendly introduction to Java and object-oriented programming.",
+      "cover_ref": "assets/covers/bv138.jpg",
+      "price": 18.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 23
+    },
+    {
+      "id": "BV139",
+      "title": "The Lean Startup",
+      "author": "Eric Ries",
+      "summary": "How to build a business through fast experiments, validated learning and continuous iteration.",
+      "cover_ref": "assets/covers/bv139.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 24
+    },
+    {
+      "id": "BV140",
+      "title": "Zero to One",
+      "author": "Peter Thiel with Blake Masters",
+      "summary": "Notes on building companies that create something genuinely new.",
+      "cover_ref": "assets/covers/bv140.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 24
+    },
+    {
+      "id": "BV141",
+      "title": "Good to Great",
+      "author": "Jim Collins",
+      "summary": "Research into why some companies make the leap to lasting excellence while others don't.",
+      "cover_ref": "assets/covers/bv141.jpg",
+      "price": 15.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 24
+    },
+    {
+      "id": "BV142",
+      "title": "Start with Why",
+      "author": "Simon Sinek",
+      "summary": "Why great leaders inspire action by starting with purpose.",
+      "cover_ref": "assets/covers/bv142.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 24
+    },
+    {
+      "id": "BV143",
+      "title": "Blue Ocean Strategy",
+      "author": "W. Chan Kim & Renée Mauborgne",
+      "summary": "How to create uncontested market space instead of competing in crowded markets.",
+      "cover_ref": "assets/covers/bv143.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 24
+    },
+    {
+      "id": "BV144",
+      "title": "The E-Myth Revisited",
+      "author": "Michael E. Gerber",
+      "summary": "Why most small businesses struggle and how to build one that works without you.",
+      "cover_ref": "assets/covers/bv144.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 24
+    },
+    {
+      "id": "BV145",
+      "title": "The Wealth of Nations",
+      "author": "Adam Smith",
+      "summary": "Smith's 1776 foundation of modern economics: division of labour, markets and free trade.",
+      "cover_ref": "assets/covers/bv145.jpg",
+      "price": 8.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 25
+    },
+    {
+      "id": "BV146",
+      "title": "Freakonomics",
+      "author": "Steven D. Levitt & Stephen J. Dubner",
+      "summary": "An economist uses data to uncover the hidden side of everyday life.",
+      "cover_ref": "assets/covers/bv146.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 25
+    },
+    {
+      "id": "BV147",
+      "title": "The Intelligent Investor",
+      "author": "Benjamin Graham",
+      "summary": "The classic guide to value investing and protecting yourself from costly mistakes.",
+      "cover_ref": "assets/covers/bv147.jpg",
+      "price": 17.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 25
+    },
+    {
+      "id": "BV148",
+      "title": "Basic Economics",
+      "author": "Thomas Sowell",
+      "summary": "A plain-language introduction to economics without graphs or equations.",
+      "cover_ref": "assets/covers/bv148.jpg",
+      "price": 16.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 25
+    },
+    {
+      "id": "BV149",
+      "title": "Capital in the Twenty-First Century",
+      "author": "Thomas Piketty",
+      "summary": "A data-rich study of wealth and inequality across centuries.",
+      "cover_ref": "assets/covers/bv149.jpg",
+      "price": 19.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 25
+    },
+    {
+      "id": "BV150",
+      "title": "Nudge",
+      "author": "Richard H. Thaler & Cass R. Sunstein",
+      "summary": "How small changes in the way choices are presented can improve decisions.",
+      "cover_ref": "assets/covers/bv150.jpg",
+      "price": 14.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 25
+    },
+    {
+      "id": "BV151",
+      "title": "Bang-e-Dra",
+      "author": "Allama Muhammad Iqbal",
+      "summary": "Iqbal's first Urdu collection (1924), including beloved poems such as 'Lab Pe Aati Hai Dua'.",
+      "cover_ref": "assets/covers/bv151.jpg",
+      "price": 8.99,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 26
+    },
+    {
+      "id": "BV152",
+      "title": "The Masnavi",
+      "author": "Jalaluddin Rumi",
+      "summary": "Rumi's great spiritual poem of stories and reflections, available in public-domain English translations.",
+      "cover_ref": "assets/covers/bv152.jpg",
+      "price": 12.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 26
+    },
+    {
+      "id": "BV153",
+      "title": "The Prophet",
+      "author": "Kahlil Gibran",
+      "summary": "A prophet shares reflections on love, work, freedom and death before leaving the city of Orphalese.",
+      "cover_ref": "assets/covers/bv153.jpg",
+      "price": 5.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 26
+    },
+    {
+      "id": "BV154",
+      "title": "Leaves of Grass",
+      "author": "Walt Whitman",
+      "summary": "Whitman's celebration of the self, democracy and nature, including 'Song of Myself'.",
+      "cover_ref": "assets/covers/bv154.jpg",
+      "price": 7.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 26
+    },
+    {
+      "id": "BV155",
+      "title": "The Rubaiyat of Omar Khayyam",
+      "author": "Omar Khayyam (trans. Edward FitzGerald)",
+      "summary": "FitzGerald's famous English rendering of quatrains attributed to the Persian polymath Omar Khayyam.",
+      "cover_ref": "assets/covers/bv155.jpg",
+      "price": 4.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 26
+    },
+    {
+      "id": "BV156",
+      "title": "Milk and Honey",
+      "author": "Rupi Kaur",
+      "summary": "A modern collection of poetry and prose about love, loss and healing.",
+      "cover_ref": "assets/covers/bv156.jpg",
+      "price": 11.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 26
+    },
+    {
+      "id": "BV157",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "summary": "Alice follows a White Rabbit down a hole into a world of riddles, tea parties and the Queen of Hearts.",
+      "cover_ref": "assets/covers/bv157.jpg",
+      "price": 5.49,
+      "access_type": "free",
+      "featured": true,
+      "category_id": 27
+    },
+    {
+      "id": "BV158",
+      "title": "The Tale of Peter Rabbit",
+      "author": "Beatrix Potter",
+      "summary": "Mischievous Peter Rabbit sneaks into Mr McGregor's garden and narrowly escapes.",
+      "cover_ref": "assets/covers/bv158.jpg",
+      "price": 3.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 27
+    },
+    {
+      "id": "BV159",
+      "title": "The Little Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "summary": "A pilot stranded in the desert meets a little prince from a tiny asteroid.",
+      "cover_ref": "assets/covers/bv159.jpg",
+      "price": 8.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 27
+    },
+    {
+      "id": "BV160",
+      "title": "Charlotte's Web",
+      "author": "E. B. White",
+      "summary": "A clever spider named Charlotte saves her friend Wilbur the pig.",
+      "cover_ref": "assets/covers/bv160.jpg",
+      "price": 8.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 27
+    },
+    {
+      "id": "BV161",
+      "title": "Matilda",
+      "author": "Roald Dahl",
+      "summary": "A brilliant girl with extraordinary powers stands up to her awful parents and headmistress.",
+      "cover_ref": "assets/covers/bv161.jpg",
+      "price": 8.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 27
+    },
+    {
+      "id": "BV162",
+      "title": "The Very Hungry Caterpillar",
+      "author": "Eric Carle",
+      "summary": "A board book about a caterpillar who eats through the week and becomes a butterfly.",
+      "cover_ref": "assets/covers/bv162.jpg",
+      "price": 9.99,
+      "access_type": "orderOnly",
+      "featured": false,
+      "category_id": 27
+    },
+    {
+      "id": "BV163",
+      "title": "Make It Stick",
+      "author": "Peter C. Brown, Henry L. Roediger III & Mark A. McDaniel",
+      "summary": "Research-backed strategies such as retrieval practice and spacing that help learning last.",
+      "cover_ref": "assets/covers/bv163.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 28
+    },
+    {
+      "id": "BV164",
+      "title": "Mindset",
+      "author": "Carol S. Dweck",
+      "summary": "How believing abilities can grow shapes learning, work and relationships.",
+      "cover_ref": "assets/covers/bv164.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 28
+    },
+    {
+      "id": "BV165",
+      "title": "A Mind for Numbers",
+      "author": "Barbara Oakley",
+      "summary": "Techniques for learning maths and science, even if you think you're bad at them.",
+      "cover_ref": "assets/covers/bv165.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 28
+    },
+    {
+      "id": "BV166",
+      "title": "Pedagogy of the Oppressed",
+      "author": "Paulo Freire",
+      "summary": "Freire's influential argument for education as a dialogue that empowers learners.",
+      "cover_ref": "assets/covers/bv166.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 28
+    },
+    {
+      "id": "BV167",
+      "title": "Democracy and Education",
+      "author": "John Dewey",
+      "summary": "Dewey's 1916 classic on education's role in a democratic society.",
+      "cover_ref": "assets/covers/bv167.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 28
+    },
+    {
+      "id": "BV168",
+      "title": "How Children Learn",
+      "author": "John Holt",
+      "summary": "Observations on how children naturally explore, play and learn.",
+      "cover_ref": "assets/covers/bv168.jpg",
+      "price": 11.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 28
+    },
+    {
+      "id": "BV169",
+      "title": "Why We Sleep",
+      "author": "Matthew Walker",
+      "summary": "A neuroscientist explains why sleep matters for memory, mood and long-term health.",
+      "cover_ref": "assets/covers/bv169.jpg",
+      "price": 14.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 29
+    },
+    {
+      "id": "BV170",
+      "title": "The Body: A Guide for Occupants",
+      "author": "Bill Bryson",
+      "summary": "A witty tour of the human body, from the skeleton to the immune system.",
+      "cover_ref": "assets/covers/bv170.jpg",
+      "price": 15.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 29
+    },
+    {
+      "id": "BV171",
+      "title": "Being Mortal",
+      "author": "Atul Gawande",
+      "summary": "A surgeon reflects on how medicine can improve life, and its end.",
+      "cover_ref": "assets/covers/bv171.jpg",
+      "price": 13.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 29
+    },
+    {
+      "id": "BV172",
+      "title": "Spark",
+      "author": "John J. Ratey",
+      "summary": "How physical exercise improves learning, mood and brain health.",
+      "cover_ref": "assets/covers/bv172.jpg",
+      "price": 13.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 29
+    },
+    {
+      "id": "BV173",
+      "title": "The Canon of Medicine (Selections)",
+      "author": "Ibn Sina (Avicenna)",
+      "summary": "Selections from the encyclopaedic medical text used across the Islamic world and Europe for centuries.",
+      "cover_ref": "assets/covers/bv173.jpg",
+      "price": 21.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 29
+    },
+    {
+      "id": "BV174",
+      "title": "How Not to Die",
+      "author": "Michael Greger",
+      "summary": "A physician reviews research on diet and lifestyle in preventing common diseases.",
+      "cover_ref": "assets/covers/bv174.jpg",
+      "price": 15.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 29
+    },
+    {
+      "id": "BV175",
+      "title": "The Travels of Ibn Battuta",
+      "author": "Ibn Battuta",
+      "summary": "The fourteenth-century traveller's account of nearly thirty years of journeys across Africa, Asia and Europe.",
+      "cover_ref": "assets/covers/bv175.jpg",
+      "price": 16.99,
+      "access_type": "preview",
+      "featured": true,
+      "category_id": 30
+    },
+    {
+      "id": "BV176",
+      "title": "The Travels of Marco Polo",
+      "author": "Marco Polo",
+      "summary": "Marco Polo's account of his travels through Asia and the court of Kublai Khan.",
+      "cover_ref": "assets/covers/bv176.jpg",
+      "price": 6.99,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 30
+    },
+    {
+      "id": "BV177",
+      "title": "Around the World in Eighty Days",
+      "author": "Jules Verne",
+      "summary": "Phileas Fogg wagers he can circle the globe in eighty days, with his valet Passepartout beside him.",
+      "cover_ref": "assets/covers/bv177.jpg",
+      "price": 5.49,
+      "access_type": "free",
+      "featured": false,
+      "category_id": 30
+    },
+    {
+      "id": "BV178",
+      "title": "The Travels of Ibn Jubayr",
+      "author": "Ibn Jubayr",
+      "summary": "A twelfth-century traveller describes his pilgrimage from Andalusia to Makkah and back.",
+      "cover_ref": "assets/covers/bv178.jpg",
+      "price": 15.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 30
+    },
+    {
+      "id": "BV179",
+      "title": "In Patagonia",
+      "author": "Bruce Chatwin",
+      "summary": "Chatwin's genre-bending travel book about the remote tip of South America.",
+      "cover_ref": "assets/covers/bv179.jpg",
+      "price": 12.49,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 30
+    },
+    {
+      "id": "BV180",
+      "title": "Into the Wild",
+      "author": "Jon Krakauer",
+      "summary": "The true story of a young man who walked into the Alaskan wilderness.",
+      "cover_ref": "assets/covers/bv180.jpg",
+      "price": 12.99,
+      "access_type": "preview",
+      "featured": false,
+      "category_id": 30
+    }
+  ]
+}
