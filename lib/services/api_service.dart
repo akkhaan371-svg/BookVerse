@@ -13,7 +13,10 @@ class ApiService {
        _storage = storage ?? const FlutterSecureStorage(),
        baseUrl = (baseUrl ?? defaultBaseUrl).replaceAll(RegExp(r'/+$'), '');
 
-  static const String defaultBaseUrl = 'http://192.168.1.22:8001/api/v1';
+  static const String defaultBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://bookverse-api.vercel.app/api/v1',
+  );
   static const String _accessKey = 'bookverse_access_token';
   static const String _refreshKey = 'bookverse_refresh_token';
 
