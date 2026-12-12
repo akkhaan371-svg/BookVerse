@@ -48,7 +48,28 @@ def database_error_details(
     return type(original).__name__, detail
 
 
-engine = create_engine(parse_database_url(settings.database_url), pool_pre_ping=True)
+from pathlib import Path
+
+database_url = parse_database_url(settings.database_url)
+
+certificate_path = (
+    Path(__file__).resolve().parents[1]
+    / "Certificates"
+    / "ca.pem"
+)
+
+if database_url.query.get("sslmode") == "verify-full":
+    if not certificate_path.is_file():
+        raise RuntimeError("Database SSL certificate not found.")
+
+    database_url = database_url.update_query_dict(
+        {"sslrootcert": str(certificate_path)}
+    )
+
+engine = create_engine(
+    database_url,
+    pool_pre_ping=True,
+)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
