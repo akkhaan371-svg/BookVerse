@@ -115,7 +115,6 @@ app.*.symbols
 !**/ios/**/default.pbxuser
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
-<<<<<<< HEAD
 !/dev/ci/**/Gemfile.lock
 # Python
 .venv/
@@ -173,6 +172,24 @@ BookVerse_Complete.zip
 BOOKVERSE_NEXT_STEP.txt
 BookVerse_Flutter_Files.txt
 
-=======
 !/dev/ci/**/Gemfile.lock
->>>>>>> f76e6f8e5b0a54fe4d277f85a9c55c039af6fee3
+
+*.bak
+*.backup
+.env
+.venv/
+Certificates/
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+__pycache__/
+.pytest_cache/
+install_*.py
+
+*_extract.txt
+/order_integration/
+desktop.ini
+!.env.example
+!backend/Certificates/ca.pem

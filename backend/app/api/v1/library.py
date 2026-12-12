@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+from app.models.entities import ChapterBookmark
 
 from decimal import Decimal
 
@@ -264,6 +266,7 @@ def save_progress(
 
     if item:
         item.progress = Decimal(str(data.progress))
+        item.updated_at = datetime.now(timezone.utc)
     else:
         db.add(
             ReadingProgress(
@@ -334,3 +337,40 @@ def add_history(
     db.commit()
 
     return {"message": "Reading activity saved"}
+
+
+class BookmarkUpdate(BaseModel):
+    chapter_title: str = Field(max_length=1000)
+
+@router.get("/bookmarks")
+def get_bookmarks(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    rows = db.scalars(select(ChapterBookmark).where(ChapterBookmark.user_id == user.id)).all()
+    return [{"book_id": r.book_id, "chapter_number": r.chapter_number, "chapter_title": r.chapter_title, "saved_at": r.saved_at.isoformat()} for r in rows]
+
+@router.put("/bookmarks/{book_id}/{chapter_number}")
+def put_bookmark(book_id: str, chapter_number: int, data: BookmarkUpdate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    book = db.get(Book, book_id)
+    if not book or not book.is_active or chapter_number < 1:
+        raise HTTPException(404, "Book or chapter unavailable")
+    row = db.get(ChapterBookmark, (user.id, book_id, chapter_number))
+    if row is None:
+        db.add(ChapterBookmark(user_id=user.id, book_id=book_id, chapter_number=chapter_number, chapter_title=data.chapter_title))
+    else:
+        row.chapter_title = data.chapter_title
+    db.commit()
+    return {"message": "Bookmark saved"}
+
+@router.delete("/bookmarks/{book_id}/{chapter_number}")
+def delete_bookmark(book_id: str, chapter_number: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    row = db.get(ChapterBookmark, (user.id, book_id, chapter_number))
+    if row is not None:
+        db.delete(row)
+        db.commit()
+    return {"message": "Bookmark removed"}
+
+@router.delete("/history")
+def clear_history(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    for row in db.scalars(select(ReadingHistory).where(ReadingHistory.user_id == user.id)).all():
+        db.delete(row)
+    db.commit()
+    return {"message": "History cleared"}

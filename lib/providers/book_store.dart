@@ -1,5 +1,7 @@
+import 'dart:async';
 import '../mock/mock_books.dart';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,7 +15,7 @@ import '../services/api_service.dart';
 /// Sort choices on the Browse screen.
 enum SortOption {
   recommended('Recommended'),
-  titleAZ('Title Aâ€“Z'),
+  titleAZ('Title AÃ¢â‚¬â€œZ'),
   priceLow('Price: low to high'),
   priceHigh('Price: high to low');
 
@@ -39,6 +41,10 @@ class BookStore extends ChangeNotifier {
 
   // Real FastAPI service.
   final ApiService _api = ApiService();
+
+  ApiService get adminApi => _api;
+
+  bool get isAdmin => currentUser?.role == 'admin';
 
   // Existing local catalogue.
   // Catalogue loaded from FastAPI.
@@ -100,7 +106,7 @@ class BookStore extends ChangeNotifier {
 
       final user = _userFromApi(data);
 
-      _startSession(user);
+      await _startSession(user);
     } on ApiException catch (error) {
       if (error.statusCode == 401) {
         await _api.clearTokens();
@@ -136,9 +142,12 @@ class BookStore extends ChangeNotifier {
       id: id,
       name: data['name']?.toString() ?? 'Reader',
       email: data['email']?.toString() ?? '',
-      // Never save the user's password locally.
       password: '',
-      joinedOn: DateTime.now().toIso8601String().substring(0, 10),
+      joinedOn:
+          data['joined_on']?.toString() ??
+          data['joinedOn']?.toString() ??
+          DateTime.now().toIso8601String().substring(0, 10),
+      role: data['role']?.toString() ?? 'reader',
     );
   }
 
@@ -152,7 +161,7 @@ class BookStore extends ChangeNotifier {
 
       final user = _userFromApi(data);
 
-      _startSession(user);
+      await _startSession(user);
 
       notifyListeners();
 
@@ -185,7 +194,7 @@ class BookStore extends ChangeNotifier {
 
       final user = _userFromApi(data);
 
-      _startSession(user);
+      await _startSession(user);
 
       notifyListeners();
 
@@ -204,6 +213,11 @@ class BookStore extends ChangeNotifier {
   // ======================================================================
 
   Future<void> logOut() async {
+    if (_submittingOrder) throw StateError('Please wait for checkout.');
+    _shelfSigningOut = true;
+    await _readingQueue;
+    await _cartOperation?.future;
+    await _shelfOperation?.future;
     // Save the current user's library before clearing it.
     _saveLibrary();
 
@@ -216,6 +230,7 @@ class BookStore extends ChangeNotifier {
     }
 
     currentUser = null;
+    _shelfSigningOut = false;
 
     _clearLibrary();
 
@@ -232,14 +247,36 @@ class BookStore extends ChangeNotifier {
   // Start authenticated session
   // ======================================================================
 
-  void _startSession(AppUser user) {
+  Future<void> _startSession(AppUser user) async {
     currentUser = user;
 
+    _shelfSigningOut = false;
     _loadLibrary(user.id);
+    try {
+      await _restoreReading();
+    } catch (error) {
+      debugPrint('Reading synchronization unavailable: $error');
+    }
+    try {
+      await refreshCart();
+    } catch (_) {
+      debugPrint('Cart synchronization failed; local cache retained.');
+    }
+    try {
+      await refreshShelf();
+    } catch (_) {
+      debugPrint('Bookshelf synchronization failed; local cache retained.');
+    }
 
     _resetBrowse();
 
     tabIndex = 0;
+
+    try {
+      await refreshOrders();
+    } catch (error) {
+      debugPrint('Order synchronization failed.');
+    }
   }
   // ==========================================
   // Backend Reading Integration
@@ -469,24 +506,85 @@ class BookStore extends ChangeNotifier {
 
   bool isOnShelf(Book book) => _shelf.contains(book.id);
 
-  bool addToShelf(Book book) {
-    if (isOnShelf(book)) return false;
+  Completer<void>? _shelfOperation;
+  bool _shelfSigningOut = false;
 
-    _shelf.insert(0, book.id);
-
-    _log(ActivityType.addedToShelf, book);
-
-    _changed();
-
-    return true;
+  Future<void> _withShelfLock(Future<void> Function() action) async {
+    if (_shelfSigningOut || _shelfOperation != null) {
+      throw StateError('Please wait for the current bookshelf operation.');
+    }
+    final operation = Completer<void>();
+    _shelfOperation = operation;
+    try {
+      await action();
+    } finally {
+      _shelfOperation = null;
+      operation.complete();
+    }
   }
 
-  void removeFromShelf(Book book) {
-    _shelf.remove(book.id);
-
-    _log(ActivityType.removedFromShelf, book);
-
+  Future<void> _fetchShelf(String userId) async {
+    final key = 'bookverse_shelf_migrated_v1_$userId';
+    final remote = await _api.getShelf();
+    final ids = remote.map((item) => item['id'] as String).toSet();
+    if (_prefs?.getBool(key) != true) {
+      for (final id in List<String>.of(_shelf)) {
+        if (!ids.contains(id)) {
+          await _api.saveShelfBook(id);
+        }
+      }
+      final updated = await _api.getShelf();
+      ids
+        ..clear()
+        ..addAll(updated.map((item) => item['id'] as String));
+      final saved = await _prefs?.setBool(key, true);
+      if (saved != true) throw StateError('Unable to save migration marker.');
+    }
+    if (currentUser?.id != userId) throw StateError('Session changed.');
+    _shelf
+      ..clear()
+      ..addAll(ids);
     _changed();
+  }
+
+  Future<void> refreshShelf() async {
+    final userId = currentUser?.id;
+    if (userId == null) return;
+    await _withShelfLock(() => _fetchShelf(userId));
+  }
+
+  Future<bool> addToShelf(Book book) async {
+    final userId = currentUser?.id;
+    var added = false;
+    await _withShelfLock(() async {
+      if (userId != null) {
+        await _fetchShelf(userId);
+      }
+      if (isOnShelf(book)) return;
+      if (userId != null) {
+        await _api.saveShelfBook(book.id);
+      }
+      if (currentUser?.id != userId) throw StateError('Session changed.');
+      _shelf.insert(0, book.id);
+      _log(ActivityType.addedToShelf, book);
+      _changed();
+      added = true;
+    });
+    return added;
+  }
+
+  Future<void> removeFromShelf(Book book) async {
+    final userId = currentUser?.id;
+    await _withShelfLock(() async {
+      if (userId != null) {
+        await _fetchShelf(userId);
+        await _api.deleteShelfBook(book.id);
+      }
+      if (currentUser?.id != userId) throw StateError('Session changed.');
+      _shelf.remove(book.id);
+      _log(ActivityType.removedFromShelf, book);
+      _changed();
+    });
   }
 
   // ======================================================================
@@ -519,37 +617,126 @@ class BookStore extends ChangeNotifier {
 
   double get cartTotal => cartSubtotal + deliveryCharge;
 
-  int addToCart(Book book) {
-    final current = quantityInCart(book);
+  Completer<void>? _cartOperation;
+  bool get cartBusy => _cartOperation != null || _submittingOrder;
 
-    if (current >= maxCopies) return 0;
-
-    _cart[book.id] = current + 1;
-
-    _changed();
-
-    return current + 1;
-  }
-
-  void setQuantity(Book book, int quantity) {
-    if (quantity <= 0) {
-      _cart.remove(book.id);
-    } else {
-      _cart[book.id] = quantity > maxCopies ? maxCopies : quantity;
+  Future<void> _withCartLock(Future<void> Function() action) async {
+    if (cartBusy || _shelfSigningOut) {
+      throw StateError('Please wait for the current cart operation.');
     }
+    final operation = Completer<void>();
+    _cartOperation = operation;
+    try {
+      await action();
+    } finally {
+      _cartOperation = null;
+      operation.complete();
+      notifyListeners();
+    }
+  }
 
+  Future<void> _fetchCart(String userId) async {
+    final key = 'bookverse_cart_migrated_v1_$userId';
+    final remote = await _api.getCart();
+    final quantities = <String, int>{
+      for (final item in remote)
+        (item['book'] as Map)['id'] as String: (item['quantity'] as num)
+            .toInt(),
+    };
+    if (_prefs?.getBool(key) != true) {
+      for (final entry in Map<String, int>.of(_cart).entries) {
+        if (!quantities.containsKey(entry.key)) {
+          await _api.saveCartQuantity(entry.key, entry.value);
+          quantities[entry.key] = entry.value;
+        }
+      }
+      if (await _prefs?.setBool(key, true) != true) {
+        throw StateError('Unable to save cart migration marker.');
+      }
+    }
+    if (currentUser?.id != userId) throw StateError('Session changed.');
+    _cart
+      ..clear()
+      ..addAll(quantities);
     _changed();
   }
 
-  void removeFromCart(Book book) => setQuantity(book, 0);
+  Future<void> refreshCart() async {
+    final id = currentUser?.id;
+    if (id == null) return;
+    await _withCartLock(() => _fetchCart(id));
+  }
+
+  Future<int> addToCart(Book book) async {
+    var quantity = 0;
+    await _withCartLock(() async {
+      final id = currentUser?.id;
+      if (id != null) await _fetchCart(id);
+      final current = quantityInCart(book);
+      if (current >= maxCopies) return;
+      quantity = current + 1;
+      if (id != null) await _api.saveCartQuantity(book.id, quantity);
+      if (currentUser?.id != id) throw StateError('Session changed.');
+      _cart[book.id] = quantity;
+      _changed();
+    });
+    return quantity;
+  }
+
+  Future<void> setQuantity(Book book, int quantity) async {
+    await _withCartLock(() async {
+      final id = currentUser?.id;
+      final next = quantity.clamp(0, maxCopies).toInt();
+      if (id != null) {
+        await _fetchCart(id);
+        await _api.saveCartQuantity(book.id, next);
+      }
+      if (currentUser?.id != id) throw StateError('Session changed.');
+      if (next == 0) {
+        _cart.remove(book.id);
+      } else {
+        _cart[book.id] = next;
+      }
+      _changed();
+    });
+  }
+
+  Future<void> removeFromCart(Book book) => setQuantity(book, 0);
 
   // ======================================================================
-  // Orders (local demo only â€” no payment is taken)
+  // Orders (local demo only Ã¢â‚¬â€ no payment is taken)
   // ======================================================================
 
   List<BookOrder> get orders => List.unmodifiable(_orders);
 
-  BookOrder? placeOrder({
+  Future<void> refreshOrders() async {
+    final userId = currentUser?.id;
+    if (userId == null) return;
+
+    final loaded = <BookOrder>[];
+    var offset = 0;
+
+    while (true) {
+      final records = await _api.getOrders(offset: offset, limit: 100);
+
+      loaded.addAll(records.map(BookOrder.fromJson));
+
+      if (records.length < 100) break;
+      offset += records.length;
+    }
+
+    if (currentUser?.id != userId) return;
+
+    _orders
+      ..clear()
+      ..addAll(loaded);
+
+    notifyListeners();
+  }
+
+  bool _submittingOrder = false;
+
+  Future<BookOrder?> placeOrder({
     required String name,
     required String email,
     required String phone,
@@ -557,62 +744,249 @@ class BookStore extends ChangeNotifier {
     required String city,
     required String country,
     required String paymentMethod,
-  }) {
+  }) async {
+    final userId = currentUser?.id;
     final lines = cartLines;
 
-    if (currentUser == null || lines.isEmpty) return null;
-
-    final now = DateTime.now();
-
-    final order = BookOrder(
-      orderNumber: 'BV-${now.millisecondsSinceEpoch.toString().substring(5)}',
-      placedOn: now,
-      items: [
-        for (final line in lines)
-          OrderItem(
-            bookId: line.book.id,
-            title: line.book.title,
-            author: line.book.author,
-            price: line.book.price,
-            quantity: line.quantity,
-          ),
-      ],
-      subtotal: cartSubtotal,
-      delivery: deliveryCharge,
-      total: cartTotal,
-      customerName: name.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      address: address.trim(),
-      city: city.trim(),
-      country: country.trim(),
-      paymentMethod: paymentMethod,
-      status: 'Demo order placed',
-    );
-
-    _orders.insert(0, order);
-
-    for (final line in lines) {
-      _log(ActivityType.ordered, line.book);
+    if (userId == null) {
+      throw StateError('Please log in before placing an order.');
     }
 
-    _cart.clear();
+    if (lines.isEmpty) {
+      throw StateError('Your shopping cart is empty.');
+    }
 
-    _changed();
+    if (cartBusy || _shelfSigningOut) {
+      throw StateError('Please wait for the current cart operation.');
+    }
 
-    return order;
+    _submittingOrder = true;
+
+    try {
+      await _fetchCart(userId);
+      if (jsonEncode(
+            cartLines.map((l) => [l.book.id, l.quantity]).toList()
+              ..sort((a, b) => a[0].toString().compareTo(b[0].toString())),
+          ) !=
+          jsonEncode(
+            lines.map((l) => [l.book.id, l.quantity]).toList()
+              ..sort((a, b) => a[0].toString().compareTo(b[0].toString())),
+          )) {
+        throw StateError('Cart changed. Review your cart before checkout.');
+      }
+      final payload = <String, dynamic>{
+        'customer_name': name.trim(),
+        'email': email.trim(),
+        'phone': phone.trim(),
+        'address': address.trim(),
+        'city': city.trim(),
+        'country': country.trim(),
+        'payment_method': paymentMethod,
+        'items': [
+          for (final line in lines)
+            {'book_id': line.book.id, 'quantity': line.quantity},
+        ],
+      };
+
+      final prefs = _prefs;
+      if (prefs == null) {
+        throw StateError('Local storage is unavailable.');
+      }
+
+      final pendingKey = 'bookverse_pending_order_$userId';
+      final fingerprint = jsonEncode(payload);
+      final saved = prefs.getString(pendingKey);
+
+      String requestId;
+
+      if (saved != null) {
+        final pending = jsonDecode(saved) as Map;
+
+        if (pending['payload'] != fingerprint) {
+          throw StateError(
+            'A previous order is awaiting confirmation. '
+            'Retry with the original checkout details.',
+          );
+        }
+
+        requestId = pending['request_id'] as String;
+      } else {
+        final random = Random.secure();
+
+        requestId = List.generate(
+          16,
+          (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+        ).join();
+
+        final stored = await prefs.setString(
+          pendingKey,
+          jsonEncode({'request_id': requestId, 'payload': fingerprint}),
+        );
+
+        if (!stored) {
+          throw StateError('Unable to save order request.');
+        }
+      }
+
+      if (currentUser?.id != userId) {
+        throw StateError('Your login session changed during checkout.');
+      }
+
+      payload['request_id'] = requestId;
+
+      final response = await _api.createOrder(payload);
+      final order = BookOrder.fromJson(response);
+
+      if (currentUser?.id != userId) {
+        throw StateError('Your login session changed during checkout.');
+      }
+
+      final alreadySaved = _orders.any(
+        (item) => item.orderNumber == order.orderNumber,
+      );
+
+      if (!alreadySaved) {
+        _orders.insert(0, order);
+
+        for (final line in lines) {
+          _log(ActivityType.ordered, line.book);
+        }
+      }
+
+      try {
+        await _fetchCart(userId);
+      } catch (_) {
+        // Order is confirmed; do not report it as failed due to a refresh.
+        _cart.clear();
+        debugPrint(
+          'Order confirmed; refresh cart to retrieve remaining items.',
+        );
+      }
+      _changed();
+      await prefs.remove(pendingKey);
+
+      return order;
+    } finally {
+      _submittingOrder = false;
+    }
   }
 
   // ======================================================================
   // Reading progress and history
   // ======================================================================
 
+  Future<void> _readingQueue = Future<void>.value();
+
+  void _queueReading(String method, String path, [Map<String, dynamic>? body]) {
+    final userId = currentUser?.id;
+    if (userId == null || _shelfSigningOut) return;
+    _readingQueue = _readingQueue
+        .then((_) async {
+          if (currentUser?.id != userId) return;
+          await _api.readingWrite(method, path, body);
+        })
+        .catchError((Object error) {
+          debugPrint('Reading synchronization failed: $error');
+        });
+  }
+
+  Future<void> _restoreReading() async {
+    final progress = await _api.readingData('progress');
+    final history = await _api.readingData('history');
+    final bookmarks = await _api.readingData('bookmarks');
+    _progress.clear();
+    for (final item in progress) {
+      _progress[item['book_id'] as String] = (item['progress'] as num)
+          .toDouble();
+    }
+    _history
+      ..clear()
+      ..addAll(
+        history.map(
+          (item) => ActivityEntry.fromJson({
+            'type': item['activity_type'],
+            'bookId': item['book_id'],
+            'bookTitle': item['book_title'],
+            'time': item['occurred_at'],
+          }),
+        ),
+      );
+    _bookmarks.clear();
+    for (final item in bookmarks) {
+      _bookmarks.putIfAbsent(item['book_id'] as String, () => []).add(item);
+    }
+    _changed();
+  }
+
   List<ActivityEntry> get history => List.unmodifiable(_history);
+
+  // ==========================================
+  // Bookmarks
+  // ==========================================
+
+  final Map<String, List<Map<String, dynamic>>> _bookmarks = {};
+
+  List<Map<String, dynamic>> bookmarksFor(Book book) {
+    return List.unmodifiable(_bookmarks[book.id] ?? const []);
+  }
+
+  bool isBookmarked(Book book, int chapterNumber) {
+    return (_bookmarks[book.id] ?? []).any(
+      (item) => item['chapter_number'] == chapterNumber,
+    );
+  }
+
+  void toggleBookmark(
+    Book book, {
+    required int chapterNumber,
+    required String chapterTitle,
+  }) {
+    final items = _bookmarks.putIfAbsent(book.id, () => []);
+
+    final existingIndex = items.indexWhere(
+      (item) => item['chapter_number'] == chapterNumber,
+    );
+
+    if (existingIndex >= 0) {
+      items.removeAt(existingIndex);
+      _queueReading(
+        'DELETE',
+        'bookmarks/${Uri.encodeComponent(book.id)}/$chapterNumber',
+      );
+    } else {
+      _queueReading(
+        'PUT',
+        'bookmarks/${Uri.encodeComponent(book.id)}/$chapterNumber',
+        {'chapter_title': chapterTitle},
+      );
+      items.add({
+        'chapter_number': chapterNumber,
+        'chapter_title': chapterTitle,
+        'saved_at': DateTime.now().toIso8601String(),
+      });
+    }
+
+    _changed();
+  }
+
+  void removeBookmark(Book book, int chapterNumber) {
+    _queueReading(
+      'DELETE',
+      'bookmarks/${Uri.encodeComponent(book.id)}/$chapterNumber',
+    );
+    _bookmarks[book.id]?.removeWhere(
+      (item) => item['chapter_number'] == chapterNumber,
+    );
+    _changed();
+  }
 
   double progressFor(Book book) => _progress[book.id] ?? 0.0;
 
   void saveProgress(Book book, double value) {
     _progress[book.id] = value < 0 ? 0.0 : (value > 1 ? 1.0 : value);
+    _queueReading('PUT', 'progress/${Uri.encodeComponent(book.id)}', {
+      'progress': _progress[book.id],
+    });
 
     _changed();
   }
@@ -635,6 +1009,7 @@ class BookStore extends ChangeNotifier {
   }
 
   void clearHistory() {
+    _queueReading('DELETE', 'history');
     _history.clear();
 
     _changed();
@@ -653,6 +1028,9 @@ class BookStore extends ChangeNotifier {
       }
     }
 
+    _queueReading('POST', 'history/${Uri.encodeComponent(book.id)}', {
+      'activity_type': type.name,
+    });
     _history.insert(
       0,
       ActivityEntry(
@@ -683,6 +1061,7 @@ class BookStore extends ChangeNotifier {
     _orders.clear();
     _history.clear();
     _progress.clear();
+    _bookmarks.clear();
   }
 
   /// Saves only the signed-in user's library.
@@ -698,6 +1077,7 @@ class BookStore extends ChangeNotifier {
       'orders': _orders.map((order) => order.toJson()).toList(),
       'history': _history.map((entry) => entry.toJson()).toList(),
       'progress': _progress,
+      'bookmarks': _bookmarks,
     };
 
     _prefs?.setString(_libraryKey(user.id), jsonEncode(data));
@@ -739,6 +1119,19 @@ class BookStore extends ChangeNotifier {
       for (final item in data['history'] as List? ?? []) {
         if (item is Map<String, dynamic>) {
           _history.add(ActivityEntry.fromJson(item));
+        }
+      }
+
+      final savedBookmarks = data['bookmarks'] as Map<String, dynamic>? ?? {};
+
+      for (final entry in savedBookmarks.entries) {
+        final items = entry.value;
+
+        if (items is List) {
+          _bookmarks[entry.key] = items
+              .whereType<Map>()
+              .map((item) => Map<String, dynamic>.from(item))
+              .toList();
         }
       }
 

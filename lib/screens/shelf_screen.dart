@@ -7,7 +7,6 @@ import '../providers/book_store.dart';
 import '../widgets/book_card.dart';
 import '../widgets/bookverse_widgets.dart';
 
-/// Books the signed-in reader saved with "Add to Shelf".
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({super.key});
 
@@ -15,52 +14,167 @@ class ShelfScreen extends StatelessWidget {
   Widget build(BuildContext context) => Consumer<BookStore>(
     builder: (context, store, child) {
       final books = store.shelfBooks;
+
+      final bookmarkedBooks = store.books
+          .where((book) => store.bookmarksFor(book).isNotEmpty)
+          .toList();
+
       return Scaffold(
-        appBar: AppBar(title: const Text('My Shelf')),
-        body: books.isEmpty
-            ? EmptyState(
-                icon: Icons.bookmarks_outlined,
-                title: 'Your shelf is empty',
-                message:
-                    'Tap the bookmark on any book, or “Add to Shelf” on its page, to keep it here.',
-                actionLabel: 'Browse books',
-                onAction: () => BookActions.goToTab(context, 1),
-              )
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        appBar: AppBar(
+          title: const Text('My Shelf'),
+          actions: [
+            IconButton(
+              tooltip: 'Refresh shelf',
+              icon: const Icon(Icons.refresh),
+              onPressed: () async {
+                try {
+                  await store.refreshShelf();
+                } catch (error) {
+                  if (context.mounted) {
+                    showMessage(context, 'Unable to refresh shelf. $error');
+                  }
+                }
+              },
+            ),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+          children: [
+            PageBody(
+              maxWidth: 900,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PageBody(
-                    maxWidth: 900,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${books.length} ${books.length == 1 ? 'book' : 'books'} saved',
-                          style: const TextStyle(
-                            color: BvColors.muted,
-                            fontWeight: FontWeight.w600,
-                          ),
+                  // MY BOOKS
+                  Row(
+                    children: [
+                      const Icon(Icons.library_books_rounded),
+                      const SizedBox(width: 10),
+                      const Text(
+                        'My Books',
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
                         ),
-                        const SizedBox(height: 12),
-                        for (final book in books) ...[
-                          _ShelfTile(
-                            book: book,
-                            progress: store.progressFor(book),
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                      ],
-                    ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${books.length} saved',
+                        style: const TextStyle(color: BvColors.muted),
+                      ),
+                    ],
                   ),
+
+                  const SizedBox(height: 14),
+
+                  if (books.isEmpty)
+                    BvCard(
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.bookmarks_outlined,
+                            size: 40,
+                            color: BvColors.muted,
+                          ),
+                          const SizedBox(height: 10),
+                          const Text('Your shelf is empty'),
+                          const SizedBox(height: 8),
+                          OutlinedButton(
+                            onPressed: () => BookActions.goToTab(context, 1),
+                            child: const Text('Browse Books'),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    for (final book in books) ...[
+                      _ShelfTile(book: book, progress: store.progressFor(book)),
+                      const SizedBox(height: 12),
+                    ],
+
+                  const SizedBox(height: 28),
+
+                  // BOOKMARKED CHAPTERS
+                  Row(
+                    children: [
+                      const Icon(Icons.bookmark_rounded, color: BvColors.gold),
+                      const SizedBox(width: 10),
+                      const Text(
+                        'Bookmarked Chapters',
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${bookmarkedBooks.fold<int>(0, (total, book) => total + store.bookmarksFor(book).length)} saved',
+                        style: const TextStyle(color: BvColors.muted),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 14),
+
+                  if (bookmarkedBooks.isEmpty)
+                    BvCard(
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.bookmark_border_rounded,
+                            size: 40,
+                            color: BvColors.muted,
+                          ),
+                          const SizedBox(height: 10),
+                          const Text('No bookmarked chapters yet.'),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Bookmark chapters while reading to find them here.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: BvColors.muted,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    for (final book in bookmarkedBooks) ...[
+                      Text(
+                        book.title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+
+                      for (final bookmark in store.bookmarksFor(book)) ...[
+                        _BookmarkTile(book: book, bookmark: bookmark),
+                        const SizedBox(height: 8),
+                      ],
+
+                      const SizedBox(height: 12),
+                    ],
                 ],
               ),
+            ),
+          ],
+        ),
       );
     },
   );
 }
 
+// ======================================================
+// SAVED BOOK TILE
+// ======================================================
+
 class _ShelfTile extends StatelessWidget {
   const _ShelfTile({required this.book, required this.progress});
+
   final Book book;
   final double progress;
 
@@ -95,31 +209,9 @@ class _ShelfTile extends StatelessWidget {
                   fontSize: 15,
                 ),
               ),
-              Text(
-                book.author,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: BvColors.muted),
-              ),
-              const SizedBox(height: 6),
-              Row(
-                children: [
-                  AccessBadge(access: book.access, small: true),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      book.category,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: BvColors.muted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              Text(book.author, style: const TextStyle(color: BvColors.muted)),
               const SizedBox(height: 8),
+
               if (progress > 0) ...[
                 LinearProgressIndicator(
                   value: progress,
@@ -130,7 +222,7 @@ class _ShelfTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${(progress * 100).round()}% of the preview read',
+                  '${(progress * 100).round()}% read',
                   style: const TextStyle(fontSize: 12),
                 ),
               ] else
@@ -138,11 +230,11 @@ class _ShelfTile extends StatelessWidget {
                   'Not started yet',
                   style: TextStyle(fontSize: 12, color: BvColors.muted),
                 ),
+
               const SizedBox(height: 10),
+
               Wrap(
                 spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
@@ -157,10 +249,6 @@ class _ShelfTile extends StatelessWidget {
                     label: Text(progress > 0 ? 'Continue' : 'Read'),
                   ),
                   OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: compactSize,
-                      padding: compactPadding,
-                    ),
                     onPressed: () => BookActions.openDetails(context, book),
                     child: const Text('Details'),
                   ),
@@ -190,12 +278,90 @@ class _ShelfTile extends StatelessWidget {
       confirmLabel: 'Remove',
       destructive: true,
     );
+
     if (!confirmed || !context.mounted) return;
-    context.read<BookStore>().removeFromShelf(book);
+
+    try {
+      await context.read<BookStore>().removeFromShelf(book);
+    } catch (error) {
+      if (context.mounted) {
+        showMessage(context, 'Unable to remove book. $error');
+      }
+      return;
+    }
+    if (!context.mounted) return;
+
     showMessage(
       context,
       'Removed “${book.title}” from My Shelf.',
       icon: Icons.bookmark_remove_rounded,
+    );
+  }
+}
+
+// ======================================================
+// BOOKMARK TILE
+// ======================================================
+
+class _BookmarkTile extends StatelessWidget {
+  const _BookmarkTile({required this.book, required this.bookmark});
+
+  final Book book;
+  final Map<String, dynamic> bookmark;
+
+  @override
+  Widget build(BuildContext context) {
+    final chapterNumber = (bookmark['chapter_number'] as num?)?.toInt() ?? 0;
+
+    final chapterTitle =
+        bookmark['chapter_title']?.toString() ?? 'Chapter $chapterNumber';
+
+    return BvCard(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: Row(
+        children: [
+          const Icon(Icons.bookmark_rounded, color: BvColors.gold, size: 25),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  chapterTitle,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  '${book.title} · Chapter $chapterNumber',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: BvColors.muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Open book',
+            onPressed: () => BookActions.startReading(context, book),
+            icon: const Icon(Icons.menu_book_rounded),
+          ),
+          IconButton(
+            tooltip: 'Remove bookmark',
+            onPressed: () {
+              context.read<BookStore>().removeBookmark(book, chapterNumber);
+
+              showMessage(
+                context,
+                'Bookmark removed.',
+                icon: Icons.bookmark_remove_rounded,
+              );
+            },
+            icon: const Icon(
+              Icons.delete_outline_rounded,
+              color: BvColors.danger,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

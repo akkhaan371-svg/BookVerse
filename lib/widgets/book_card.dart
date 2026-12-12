@@ -23,22 +23,29 @@ abstract final class BookActions {
   }
 
   /// "Add to Shelf" (or remove it again when it is already saved).
-  static void toggleShelf(BuildContext context, Book book) {
+  static Future<void> toggleShelf(BuildContext context, Book book) async {
     final store = context.read<BookStore>();
-    if (store.isOnShelf(book)) {
-      store.removeFromShelf(book);
+    final removing = store.isOnShelf(book);
+    try {
+      if (removing) {
+        await store.removeFromShelf(book);
+      } else {
+        await store.addToShelf(book);
+      }
+      if (!context.mounted) return;
       showMessage(
         context,
-        'Removed “${book.title}” from My Shelf.',
-        icon: Icons.bookmark_remove_rounded,
+        removing
+            ? 'Removed “${book.title}” from My Shelf.'
+            : 'Saved “${book.title}” to My Shelf.',
+        icon: removing
+            ? Icons.bookmark_remove_rounded
+            : Icons.bookmark_added_rounded,
       );
-    } else {
-      store.addToShelf(book);
-      showMessage(
-        context,
-        'Saved “${book.title}” to My Shelf.',
-        icon: Icons.bookmark_added_rounded,
-      );
+    } catch (error) {
+      if (context.mounted) {
+        showMessage(context, 'Unable to update shelf. $error');
+      }
     }
   }
 
@@ -50,9 +57,19 @@ abstract final class BookActions {
   }
 
   /// "Order": adds one printed copy to the cart.
-  static void order(BuildContext context, Book book) {
+  static Future<void> order(BuildContext context, Book book) async {
     final navigator = Navigator.of(context);
-    final quantity = context.read<BookStore>().addToCart(book);
+    final store = context.read<BookStore>();
+    int quantity;
+    try {
+      quantity = await store.addToCart(book);
+    } catch (error) {
+      if (context.mounted) {
+        showMessage(context, 'Unable to update cart. $error');
+      }
+      return;
+    }
+    if (!context.mounted) return;
     if (quantity == 0) {
       showMessage(
         context,

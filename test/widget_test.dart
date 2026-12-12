@@ -99,7 +99,7 @@ void main() {
     final book = MockBooks.all.first; // $6.99 -> delivery is charged
     store.addToCart(book);
     expect(store.deliveryCharge, BookStore.standardDelivery);
-    final order = store.placeOrder(
+    final order = await store.placeOrder(
       name: 'Ali Khan',
       email: 'ali@example.com',
       phone: '+92 300 1234567',

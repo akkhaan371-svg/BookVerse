@@ -30,6 +30,7 @@ flutter:
 
   assets:
     - assets/covers/
+    - assets/branding/
 
   fonts:
     - family: Playfair

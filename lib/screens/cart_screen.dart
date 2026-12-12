@@ -19,6 +19,21 @@ class CartScreen extends StatelessWidget {
       final lines = store.cartLines;
       return Scaffold(
         appBar: AppBar(
+          actions: [
+            IconButton(
+              tooltip: 'Refresh cart',
+              icon: const Icon(Icons.refresh),
+              onPressed: () async {
+                try {
+                  await store.refreshCart();
+                } catch (error) {
+                  if (context.mounted) {
+                    showMessage(context, 'Unable to refresh cart. $error');
+                  }
+                }
+              },
+            ),
+          ],
           title: Text(
             lines.isEmpty ? 'My Cart' : 'My Cart (${store.cartCount})',
           ),
@@ -127,7 +142,7 @@ class _CartTile extends StatelessWidget {
                         if (line.quantity == 1) {
                           _remove(context);
                         } else {
-                          store.setQuantity(book, line.quantity - 1);
+                          _change(context, line.quantity - 1);
                         }
                       },
                     ),
@@ -153,7 +168,7 @@ class _CartTile extends StatelessWidget {
                             icon: Icons.info_rounded,
                           );
                         } else {
-                          store.setQuantity(book, line.quantity + 1);
+                          _change(context, line.quantity + 1);
                         }
                       },
                     ),
@@ -189,6 +204,16 @@ class _CartTile extends StatelessWidget {
     );
   }
 
+  Future<void> _change(BuildContext context, int quantity) async {
+    try {
+      await store.setQuantity(line.book, quantity);
+    } catch (error) {
+      if (context.mounted) {
+        showMessage(context, 'Unable to update cart. $error');
+      }
+    }
+  }
+
   Future<void> _remove(BuildContext context) async {
     final confirmed = await confirmAction(
       context,
@@ -198,7 +223,15 @@ class _CartTile extends StatelessWidget {
       destructive: true,
     );
     if (!confirmed || !context.mounted) return;
-    store.removeFromCart(line.book);
+    try {
+      await store.removeFromCart(line.book);
+    } catch (error) {
+      if (context.mounted) {
+        showMessage(context, 'Unable to remove item. $error');
+      }
+      return;
+    }
+    if (!context.mounted) return;
     showMessage(
       context,
       'Removed “${line.book.title}” from your cart.',
@@ -273,7 +306,7 @@ class CartSummary extends StatelessWidget {
           if (showCheckoutButton) ...[
             const SizedBox(height: 16),
             FilledButton.icon(
-              onPressed: store.cartLines.isEmpty
+              onPressed: store.cartBusy || store.cartLines.isEmpty
                   ? null
                   : () => Navigator.pushNamed(context, '/checkout'),
               icon: const Icon(Icons.lock_outline_rounded),

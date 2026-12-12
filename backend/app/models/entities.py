@@ -102,3 +102,12 @@ class OrderItem(Base):
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     order: Mapped[Order] = relationship(back_populates="items")
     __table_args__ = (CheckConstraint("unit_price >= 0 and quantity > 0", name="ck_order_item_values"), UniqueConstraint("order_id", "book_id", name="uq_order_book"))
+
+
+class ChapterBookmark(Base):
+    __tablename__ = "chapter_bookmarks"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), primary_key=True)
+    chapter_number: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chapter_title: Mapped[str] = mapped_column(Text, nullable=False)
+    saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)

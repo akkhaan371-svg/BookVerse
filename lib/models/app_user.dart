@@ -1,7 +1,4 @@
-/// A local demo account.
-///
-/// IMPORTANT: this is a classroom simulation. The password is stored as plain
-/// text on the device, which is NOT secure — only ever use demo passwords.
+/// Represents an authenticated BookVerse user.
 class AppUser {
   const AppUser({
     required this.id,
@@ -9,39 +6,61 @@ class AppUser {
     required this.email,
     required this.password,
     required this.joinedOn,
+    this.role = 'reader',
   });
 
   final String id;
   final String name;
   final String email;
+
+  /// Kept for compatibility with existing local demo features.
+  /// Backend authentication does not store the user's password here.
   final String password;
 
-  /// Date the account was created, written as yyyy-MM-dd.
+  /// Account creation date in yyyy-MM-dd format.
   final String joinedOn;
 
-  /// First letters of the first two words, e.g. "Ayesha Khan" -> "AK".
+  /// User role returned by the FastAPI backend.
+  /// Supported roles: reader, admin.
+  final String role;
+
+  /// Checks whether this account has administrator privileges.
+  bool get isAdmin => role.toLowerCase() == 'admin';
+
+  /// Checks whether this account is a regular reader.
+  bool get isReader => !isAdmin;
+
+  /// First letters of the first two words.
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+'));
-    final letters = parts.where((part) => part.isNotEmpty).take(2).map((part) => part[0]);
+
+    final letters = parts
+        .where((part) => part.isNotEmpty)
+        .take(2)
+        .map((part) => part[0]);
+
     return letters.join().toUpperCase();
   }
 
-  /// Converts the user into a Map so it can be saved as JSON text.
+  /// Converts the user into JSON.
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     'email': email,
     'password': password,
     'joinedOn': joinedOn,
+    'role': role,
   };
 
-  /// Rebuilds a user from saved JSON. Missing values become empty strings
-  /// instead of crashing the app.
-  factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
-    id: json['id'] as String? ?? '',
-    name: json['name'] as String? ?? 'Reader',
-    email: json['email'] as String? ?? '',
-    password: json['password'] as String? ?? '',
-    joinedOn: json['joinedOn'] as String? ?? '',
-  );
+  /// Rebuilds a user from JSON.
+  factory AppUser.fromJson(Map<String, dynamic> json) {
+    return AppUser(
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? 'Reader',
+      email: json['email']?.toString() ?? '',
+      password: json['password']?.toString() ?? '',
+      joinedOn: json['joinedOn']?.toString() ?? '',
+      role: json['role']?.toString() ?? 'reader',
+    );
+  }
 }

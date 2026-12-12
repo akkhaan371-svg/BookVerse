@@ -285,7 +285,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> _placeOrder() async {
-    if (placing) return; // stops double taps from creating two orders
+    if (placing) return;
+
     if (!formKey.currentState!.validate()) {
       showMessage(
         context,
@@ -294,38 +295,59 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       );
       return;
     }
+
     final store = context.read<BookStore>();
-    final confirmed = await confirmAction(
-      context,
-      title: 'Place this demo order?',
-      message:
-          '${store.cartCount} item(s) · ${usd(store.cartTotal)} · $paymentMethod.\n'
-          'This is a simulation — no payment will be taken.',
-      confirmLabel: 'Place order',
-    );
-    if (!confirmed || !mounted) return;
     setState(() => placing = true);
-    await Future.delayed(const Duration(milliseconds: 700));
-    if (!mounted) return;
-    final order = store.placeOrder(
-      name: name.text,
-      email: email.text,
-      phone: phone.text,
-      address: address.text,
-      city: city.text,
-      country: country.text,
-      paymentMethod: paymentMethod,
-    );
-    setState(() {
-      placing = false;
-      placedOrder = order;
-    });
-    if (order != null) {
+
+    try {
+      final confirmed = await confirmAction(
+        context,
+        title: 'Place this demo order?',
+        message:
+            '${store.cartCount} item(s) - '
+            '${usd(store.cartTotal)} - $paymentMethod. '
+            'No real payment will be taken.',
+        confirmLabel: 'Place order',
+      );
+
+      if (!confirmed || !mounted) return;
+
+      final order = await store.placeOrder(
+        name: name.text,
+        email: email.text,
+        phone: phone.text,
+        address: address.text,
+        city: city.text,
+        country: country.text,
+        paymentMethod: paymentMethod,
+      );
+
+      if (!mounted) return;
+
+      if (order == null) {
+        showMessage(
+          context,
+          'Unable to place order. Please try again.',
+          icon: Icons.error_outline_rounded,
+        );
+        return;
+      }
+
+      setState(() => placedOrder = order);
+
       showMessage(
         context,
         'Demo order ${order.orderNumber} placed.',
         icon: Icons.celebration_rounded,
       );
+    } catch (error) {
+      if (!mounted) return;
+
+      showMessage(context, error.toString(), icon: Icons.error_outline_rounded);
+    } finally {
+      if (mounted) {
+        setState(() => placing = false);
+      }
     }
   }
 }

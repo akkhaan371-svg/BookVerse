@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -9,10 +8,16 @@ ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
+
+    # Application environment
+    app_env: Literal["development", "production"] = "development"
+
+    # PostgreSQL database
     database_url: str = (
         "postgresql+psycopg://bookverse_user@localhost:5432/bookverse_db"
     )
 
+    # Application logging
     log_level: Literal[
         "CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"
     ] = "INFO"
@@ -32,6 +37,7 @@ class Settings(BaseSettings):
     s3_public_base_url: str | None = None
     s3_presign_ttl_seconds: int = 300
 
+    # Environment configuration
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
         env_file_encoding="utf-8",
@@ -42,4 +48,19 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    settings = Settings()
+
+    # Production security validation
+    if settings.app_env == "production":
+
+        if len(settings.jwt_secret_key.strip()) < 32:
+            raise RuntimeError(
+                "Production JWT secret is missing or too short."
+            )
+
+        if settings.jwt_algorithm != "HS256":
+            raise RuntimeError(
+                "Unsupported production JWT algorithm."
+            )
+
+    return settings

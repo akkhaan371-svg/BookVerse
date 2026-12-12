@@ -8,7 +8,7 @@ import '../models/book.dart';
 // owl_widgets.dart. Screens combine these instead of repeating styles.
 
 /// The BookVerse logo: an open book with a small star above it
-/// ("a universe inside a book"), drawn with Flutter widgets — no image file.
+/// ("a universe inside a book"), using the branded asset.
 class BookVerseLogo extends StatelessWidget {
   const BookVerseLogo({
     this.size = 44,
@@ -25,38 +25,22 @@ class BookVerseLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mark = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [BvColors.navy, BvColors.forest],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+    final mark = ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.24),
+      child: Image.asset(
+        'assets/branding/logo.png',
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) => SizedBox(
+          width: size,
+          height: size,
+          child: Icon(
+            Icons.auto_stories_rounded,
+            color: BvColors.gold,
+            size: size,
+          ),
         ),
-        borderRadius: BorderRadius.circular(size * 0.3),
-        border: Border.all(color: BvColors.gold, width: 1.5),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(top: size * 0.14),
-            child: Icon(
-              Icons.auto_stories_rounded,
-              color: BvColors.gold,
-              size: size * 0.56,
-            ),
-          ),
-          Positioned(
-            top: size * 0.1,
-            child: Icon(
-              Icons.auto_awesome,
-              color: BvColors.goldSoft,
-              size: size * 0.26,
-            ),
-          ),
-        ],
       ),
     );
     if (!showName) return mark;
