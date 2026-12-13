@@ -40,7 +40,9 @@ class BookStore extends ChangeNotifier {
   SharedPreferences? _prefs;
 
   // Real FastAPI service.
-  final ApiService _api = ApiService();
+  BookStore({ApiService? api}) : _api = api ?? ApiService();
+
+  final ApiService _api;
 
   ApiService get adminApi => _api;
 

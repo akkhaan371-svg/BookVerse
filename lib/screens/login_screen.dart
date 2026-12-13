@@ -137,8 +137,9 @@ class _LoginScreenState extends State<LoginScreen> {
           const SizedBox(height: 12),
 
           // Signup navigation
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const Text(
                 'New to BookVerse?',
