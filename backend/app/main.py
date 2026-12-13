@@ -60,3 +60,6 @@ register_error_handlers(app)
 
 # API version 1 routes
 app.include_router(v1_router, prefix="/api/v1")
+
+from app.public_pages import router as public_pages_router
+app.include_router(public_pages_router)
