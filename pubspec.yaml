@@ -3,7 +3,7 @@ name: bookverse
 description: "BookVerse — Online Books Library. A Flutter student demo built on the ExpenseManager (Owlance) starter project."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.8
