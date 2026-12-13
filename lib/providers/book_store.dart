@@ -212,6 +212,40 @@ class BookStore extends ChangeNotifier {
   // Logout
   // ======================================================================
 
+  Future<void> deleteAccount(String password) async {
+    final user = currentUser;
+    if (user == null || isAdmin || _shelfSigningOut || _submittingOrder) {
+      throw StateError('Account deletion is unavailable right now.');
+    }
+    _shelfSigningOut = true;
+    try {
+      await _cartOperation?.future;
+      await _shelfOperation?.future;
+      await _readingQueue;
+      await _api.deleteAccount(password);
+      currentUser = null;
+      _clearLibrary();
+      _resetBrowse();
+      tabIndex = 0;
+      try {
+        await _api.clearTokens();
+      } finally {
+        for (final key in [
+          _libraryKey(user.id),
+          'bookverse_pending_order_${user.id}',
+          'bookverse_cart_migrated_v1_${user.id}',
+          'bookverse_shelf_migrated_v1_${user.id}',
+          _legacySessionKey,
+        ]) {
+          await _prefs?.remove(key);
+        }
+      }
+    } finally {
+      _shelfSigningOut = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> logOut() async {
     if (_submittingOrder) throw StateError('Please wait for checkout.');
     _shelfSigningOut = true;

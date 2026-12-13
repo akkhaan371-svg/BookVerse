@@ -5,7 +5,10 @@ from uuid import uuid4
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select
+from sqlalchemy import select, delete, or_
+from pydantic import BaseModel, SecretStr
+from app.models.entities import Order
+from app.models.content import AdminAuditLog
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -185,6 +188,38 @@ def logout(
     db.commit()
 
     return MessageResponse(message="Successfully logged out.")
+
+
+class DeleteAccountRequest(BaseModel):
+    password: SecretStr
+
+
+@router.post("/delete-account", response_model=MessageResponse)
+def delete_account(data: DeleteAccountRequest,
+                   user: User = Depends(get_current_user),
+                   db: Session = Depends(get_db)):
+    user = db.scalar(select(User).where(User.id == user.id).with_for_update().execution_options(populate_existing=True))
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=401, detail="Session expired.")
+    if user.role != "reader":
+        raise HTTPException(status_code=403, detail="Administrator accounts require separate handling.")
+    if not verify_password(data.password.get_secret_value(), user.password_hash):
+        raise HTTPException(status_code=403, detail="Incorrect password.")
+    try:
+        order_ids = [str(i) for i in db.scalars(select(Order.id).where(Order.user_id == user.id))]
+        # Remove audit entries directly referring to this reader or their demo orders.
+        db.execute(delete(AdminAuditLog).where(or_(
+            AdminAuditLog.admin_user_id == user.id,
+            AdminAuditLog.entity_id == user.id,
+            (AdminAuditLog.entity_type == "order") & AdminAuditLog.entity_id.in_(order_ids),
+        )))
+        db.execute(delete(Order).where(Order.user_id == user.id))
+        db.delete(user)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Account deletion could not be completed.")
+    return MessageResponse(message="Account deleted.")
 
 
 @router.get("/me", response_model=UserResponse)

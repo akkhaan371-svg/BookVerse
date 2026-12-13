@@ -151,6 +151,11 @@ class ApiService {
   // Logout
   // ==========================================
 
+  Future<void> deleteAccount(String password) async {
+    await _authenticatedRequest('POST', '/auth/delete-account',
+        body: {'password': password});
+  }
+
   Future<void> logout() async {
     final refreshToken = await _storage.read(key: _refreshKey);
 

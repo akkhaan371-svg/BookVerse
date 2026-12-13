@@ -29,6 +29,56 @@ Future<void> confirmLogOut(BuildContext context) async {
   );
 }
 
+Future<void> confirmDeleteAccount(BuildContext context) async {
+  final store = context.read<BookStore>();
+  final controller = TextEditingController();
+  var busy = false;
+  String? error;
+  try {
+    final deleted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setState) => PopScope(
+          canPop: !busy,
+          child: AlertDialog(
+            title: const Text('Permanently delete account?'),
+            content: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Text('Your account, library, reading history and demo orders will be permanently deleted. Enter your password to confirm.'),
+              TextField(controller: controller, obscureText: true,
+                enabled: !busy, decoration: const InputDecoration(labelText: 'Password')),
+              if (error != null) Text(error!),
+            ]),
+            actions: [
+              TextButton(onPressed: busy ? null : () => Navigator.pop(dialogContext, false), child: const Text('Cancel')),
+              TextButton(onPressed: busy ? null : () async {
+                if (controller.text.isEmpty) return;
+                setState(() { busy = true; error = null; });
+                try {
+                  await store.deleteAccount(controller.text);
+                  if (dialogContext.mounted) Navigator.pop(dialogContext, true);
+                } catch (e) {
+                  if (!dialogContext.mounted) return;
+                  if (store.currentUser == null) {
+                    Navigator.pop(dialogContext, true);
+                    return;
+                  }
+                  setState(() { busy = false; error = e.toString(); });
+                }
+              }, child: Text(busy ? 'Deleting...' : 'Delete permanently')),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (deleted == true && context.mounted) {
+      Navigator.of(context).pushNamedAndRemoveUntil('/login', (_) => false);
+    }
+  } finally {
+    controller.dispose();
+  }
+}
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -201,9 +251,8 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   const InfoNote(
                     text:
-                        'Demo account: your data is saved only on this device using '
-                        'shared_preferences. It is not synced to the cloud, and the password is '
-                        'not encrypted — use demo passwords only.',
+                        'Your library is synchronized with the BookVerse server. '
+                        'Passwords are hashed on the server. Orders are simulated.',
                     icon: Icons.phone_android_rounded,
                   ),
                   const SizedBox(height: 20),
@@ -216,6 +265,11 @@ class ProfileScreen extends StatelessWidget {
                     icon: const Icon(Icons.logout_rounded),
                     label: const Text('Log out'),
                   ),
+                  if (!store.isAdmin)
+                    TextButton(
+                      onPressed: () => confirmDeleteAccount(context),
+                      child: const Text('Delete Account', style: TextStyle(color: BvColors.danger)),
+                    ),
                 ],
               ),
             ),
