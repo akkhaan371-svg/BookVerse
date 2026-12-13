@@ -11,3 +11,6 @@ __all__ = [
     "BookEntitlement", "Bookmark", "ReaderAnnotation", "Favorite",
     "BookReview", "ReaderSession", "AdminAuditLog",
 ]
+
+from .rate_limit import AuthRateLimit
+__all__.append("AuthRateLimit")

@@ -13,6 +13,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from fastapi import Request
+from app.services.rate_limit import protect, client_key
 from app.models import User
 from app.schemas.auth import (
     RegisterRequest,
@@ -82,10 +84,12 @@ def get_current_user(
 )
 def register(
     data: RegisterRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ):
     email = str(data.email).strip().lower()
 
+    protect("register-ip", client_key(request), 10, 3600)
     existing = db.scalar(
         select(User).where(User.email == email)
     )
@@ -129,10 +133,13 @@ def register(
 @router.post("/login", response_model=AuthResponse)
 def login(
     data: LoginRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ):
     email = str(data.email).strip().lower()
 
+    protect("login-ip", client_key(request), 60, 900)
+    protect("login-account", email, 10, 900)
     user = db.scalar(
         select(User).where(User.email == email)
     )
@@ -160,8 +167,10 @@ def login(
 @router.post("/refresh", response_model=TokenResponse)
 def refresh(
     data: RefreshRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ):
+    protect("refresh-ip", client_key(request), 60, 900)
     user = rotate_refresh_session(db, data.refresh_token)
 
     if user is None:
@@ -198,6 +207,7 @@ class DeleteAccountRequest(BaseModel):
 def delete_account(data: DeleteAccountRequest,
                    user: User = Depends(get_current_user),
                    db: Session = Depends(get_db)):
+    protect("delete-account", user.id, 5, 900)
     user = db.scalar(select(User).where(User.id == user.id).with_for_update().execution_options(populate_existing=True))
     if user is None or not user.is_active:
         raise HTTPException(status_code=401, detail="Session expired.")
