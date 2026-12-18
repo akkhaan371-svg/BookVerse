@@ -73,8 +73,9 @@ class _SignupScreenState extends State<SignupScreen> {
             validator: (value) {
               final text = value?.trim() ?? '';
               if (text.isEmpty) return 'Please enter your email address.';
-              if (!emailPattern.hasMatch(text))
+              if (!emailPattern.hasMatch(text)) {
                 return 'Enter a valid email, e.g. name@example.com.';
+              }
               return null;
             },
           ),
@@ -99,10 +100,12 @@ class _SignupScreenState extends State<SignupScreen> {
             ),
             validator: (value) {
               final text = value ?? '';
-              if (text.length < 6)
+              if (text.length < 6) {
                 return 'Password must be at least 6 characters.';
-              if (!text.contains(RegExp(r'[0-9]')))
+              }
+              if (!text.contains(RegExp(r'[0-9]'))) {
                 return 'Add at least one number.';
+              }
               return null;
             },
           ),

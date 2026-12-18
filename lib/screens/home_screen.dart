@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
@@ -20,15 +20,7 @@ class HomeScreen extends StatelessWidget {
           )
           .take(12)
           .toList();
-
       final hasShelf = store.shelfBooks.isNotEmpty;
-
-      // The categories list includes the special "All" filter.
-      // Do not count it as a real database category.
-      final categoryCount = store.categories
-          .where((category) => category != BookStore.allCategories)
-          .length;
-
       return Scaffold(
         body: SafeArea(
           child: ListView(
@@ -40,35 +32,27 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     _TopBar(store: store),
                     const SizedBox(height: 16),
-
-                    _Hero(store: store, categoryCount: categoryCount),
-
+                    _Hero(store: store),
                     const SectionTitle(
                       'Quick links',
                       subtitle: 'Everything in your library, one tap away',
                     ),
-
                     _QuickLinks(store: store),
-
                     SectionTitle(
                       'Browse by category',
                       subtitle:
-                          '$categoryCount categories · ${store.books.length} books in the catalogue',
+                          '${store.categories.length} categories · ${store.books.length} books in the catalogue',
                       action: 'See all',
                       onTap: () => store.openBrowse(),
                     ),
-
                     _CategoryStrip(store: store),
-
                     SectionTitle(
                       'Featured books',
                       subtitle: 'Hand-picked by the BookVerse librarians',
                       action: 'Browse all',
                       onTap: () => store.openBrowse(),
                     ),
-
                     BookRow(books: store.featuredBooks),
-
                     SectionTitle(
                       hasShelf
                           ? 'Recommended for you'
@@ -77,9 +61,7 @@ class HomeScreen extends StatelessWidget {
                           ? 'Based on the categories on your shelf'
                           : 'Public-domain favourites with free reading samples',
                     ),
-
                     BookRow(books: store.recommendedBooks),
-
                     SectionTitle(
                       'Quran, Hadith & Seerah',
                       subtitle:
@@ -87,11 +69,8 @@ class HomeScreen extends StatelessWidget {
                       action: 'View',
                       onTap: () => store.openBrowse(category: 'Quran'),
                     ),
-
                     BookRow(books: faithBooks),
-
                     const SizedBox(height: 12),
-
                     const _AboutTeaser(),
                   ],
                 ),
@@ -104,24 +83,17 @@ class HomeScreen extends StatelessWidget {
   );
 }
 
-// ======================================================================
-// TOP BAR
-// ======================================================================
-
 class _TopBar extends StatelessWidget {
   const _TopBar({required this.store});
-
   final BookStore store;
 
   @override
   Widget build(BuildContext context) {
     final user = store.currentUser;
-
     return Row(
       children: [
         const BookVerseLogo(size: 38),
         const Spacer(),
-
         IconButton(
           tooltip: 'Cart',
           onPressed: () => store.setTab(3),
@@ -133,28 +105,19 @@ class _TopBar extends StatelessWidget {
             child: const Icon(Icons.shopping_bag_outlined),
           ),
         ),
-
         const SizedBox(width: 4),
-
         PopupMenuButton<String>(
           tooltip: 'Account menu',
           onSelected: (value) {
             switch (value) {
               case 'profile':
                 store.setTab(4);
-                break;
-
               case 'orders':
                 Navigator.pushNamed(context, '/orders');
-                break;
-
               case 'history':
                 Navigator.pushNamed(context, '/history');
-                break;
-
               case 'logout':
                 confirmLogOut(context);
-                break;
             }
           },
           itemBuilder: (context) => const [
@@ -196,10 +159,8 @@ class _TopBar extends StatelessWidget {
 
 class _MenuRow extends StatelessWidget {
   const _MenuRow(this.icon, this.label);
-
   final IconData icon;
   final String label;
-
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -210,21 +171,15 @@ class _MenuRow extends StatelessWidget {
   );
 }
 
-// ======================================================================
-// HERO SECTION
-// ======================================================================
-
+/// The large welcome banner with the search bar.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.store, required this.categoryCount});
-
+  const _Hero({required this.store});
   final BookStore store;
-  final int categoryCount;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= 760;
-
       final text = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -235,7 +190,7 @@ class _Hero extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
             ),
             child: Text(
-              'Hi ${store.firstName} · ${store.books.length} books · $categoryCount categories',
+              'Hi ${store.firstName} · ${store.books.length} books · ${store.categories.length} categories',
               style: const TextStyle(
                 color: BvColors.goldSoft,
                 fontWeight: FontWeight.w600,
@@ -243,16 +198,12 @@ class _Hero extends StatelessWidget {
               ),
             ),
           ),
-
           const SizedBox(height: 16),
-
           Text(
             'Find Your Next\nFavourite Book.',
             style: BvText.hero.copyWith(fontSize: wide ? 44 : 32),
           ),
-
           const SizedBox(height: 12),
-
           Text(
             'Explore timeless classics, new ideas, and stories worth sharing—all in one place.',
             style: TextStyle(
@@ -261,13 +212,9 @@ class _Hero extends StatelessWidget {
               height: 1.5,
             ),
           ),
-
           const SizedBox(height: 20),
-
           const _HeroSearch(),
-
           const SizedBox(height: 16),
-
           Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -281,7 +228,6 @@ class _Hero extends StatelessWidget {
                 icon: const Icon(Icons.explore_rounded),
                 label: const Text('Browse Books'),
               ),
-
               OutlinedButton.icon(
                 onPressed: () => store.setTab(2),
                 style: OutlinedButton.styleFrom(
@@ -295,7 +241,6 @@ class _Hero extends StatelessWidget {
           ),
         ],
       );
-
       return Container(
         width: double.infinity,
         clipBehavior: Clip.antiAlias,
@@ -322,13 +267,10 @@ class _Hero extends StatelessWidget {
   );
 }
 
-// ======================================================================
-// HERO SEARCH
-// ======================================================================
-
+/// Search box in the hero. Pressing Enter (or the arrow) opens Browse with
+/// the search already applied.
 class _HeroSearch extends StatefulWidget {
   const _HeroSearch();
-
   @override
   State<_HeroSearch> createState() => _HeroSearchState();
 }
@@ -344,7 +286,6 @@ class _HeroSearchState extends State<_HeroSearch> {
 
   void _search() {
     context.read<BookStore>().openBrowse(query: controller.text.trim());
-
     controller.clear();
   }
 
@@ -380,19 +321,14 @@ class _HeroSearchState extends State<_HeroSearch> {
   );
 }
 
-// ======================================================================
-// HERO BOOK COVERS
-// ======================================================================
-
+/// Three featured covers fanned out on the right of the hero (wide screens).
 class _HeroCovers extends StatelessWidget {
   const _HeroCovers({required this.store});
-
   final BookStore store;
 
   @override
   Widget build(BuildContext context) {
     final picks = store.featuredBooks.take(3).toList();
-
     return SizedBox(
       width: 280,
       height: 250,
@@ -420,13 +356,8 @@ class _HeroCovers extends StatelessWidget {
   }
 }
 
-// ======================================================================
-// QUICK LINKS
-// ======================================================================
-
 class _QuickLinks extends StatelessWidget {
   const _QuickLinks({required this.store});
-
   final BookStore store;
 
   @override
@@ -469,18 +400,20 @@ class _QuickLinks extends StatelessWidget {
         () => store.setTab(4),
       ),
     ];
-
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 900
+        // Responsive quick links: avoid squeezed labels on laptop/tablet
+        // widths and give phone users comfortably tappable full-width rows.
+        final columns = constraints.maxWidth >= 1200
             ? 6
-            : (constraints.maxWidth >= 560 ? 3 : 2);
-
+            : constraints.maxWidth >= 640
+            ? 3
+            : constraints.maxWidth >= 420
+            ? 2
+            : 1;
         const spacing = 12.0;
-
         final width =
             (constraints.maxWidth - spacing * (columns - 1)) / columns;
-
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -492,51 +425,52 @@ class _QuickLinks extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: link.$4,
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(9),
-                            decoration: BoxDecoration(
-                              color: BvColors.goldSoft,
-                              borderRadius: BorderRadius.circular(12),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 68),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(9),
+                              decoration: BoxDecoration(
+                                color: BvColors.goldSoft,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(
+                                link.$1,
+                                color: BvColors.navy,
+                                size: 20,
+                              ),
                             ),
-                            child: Icon(
-                              link.$1,
-                              color: BvColors.navy,
-                              size: 20,
-                            ),
-                          ),
-
-                          const SizedBox(width: 10),
-
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  link.$2,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 13.5,
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    link.$2,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13.5,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  link.$3,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: BvColors.muted,
-                                    fontSize: 12,
+                                  Text(
+                                    link.$3,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: BvColors.muted,
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -549,62 +483,78 @@ class _QuickLinks extends StatelessWidget {
   }
 }
 
-// ======================================================================
-// CATEGORY STRIP
-// ======================================================================
-
-class _CategoryStrip extends StatelessWidget {
+class _CategoryStrip extends StatefulWidget {
   const _CategoryStrip({required this.store});
 
   final BookStore store;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 44,
-    child: ListView.separated(
-      scrollDirection: Axis.horizontal,
-      itemCount: store.categories.length,
-      separatorBuilder: (context, index) => const SizedBox(width: 8),
-      itemBuilder: (context, index) {
-        final category = store.categories[index];
-
-        // "All" represents the complete catalogue, not a
-        // real database category.
-        final count = category == BookStore.allCategories
-            ? store.books.length
-            : store.countIn(category);
-
-        final icon = MockBooks.categoryIcons[category];
-
-        return ActionChip(
-          avatar: icon == null
-              ? null
-              : Icon(icon, size: 16, color: BvColors.navy),
-          label: Text('$category · $count'),
-          onPressed: () {
-            store.openBrowse(category: category);
-          },
-        );
-      },
-    ),
-  );
+  State<_CategoryStrip> createState() => _CategoryStripState();
 }
 
-// ======================================================================
-// ABOUT BOOKVERSE
-// ======================================================================
+class _CategoryStripState extends State<_CategoryStrip> {
+  late final ScrollController _categoryScrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _categoryScrollController = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _categoryScrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final store = widget.store;
+
+    return Semantics(
+      label: 'Book categories',
+      hint:
+          'Scroll horizontally to explore categories, then select one to filter books.',
+      child: SizedBox(
+        height: 52,
+        child: Scrollbar(
+          controller: _categoryScrollController,
+          thumbVisibility: true,
+          child: ListView.separated(
+            controller: _categoryScrollController,
+            primary: false,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.only(bottom: 5),
+            itemCount: store.categories.length,
+            separatorBuilder: (context, index) => const SizedBox(width: 8),
+            itemBuilder: (context, index) {
+              final category = store.categories[index];
+              return ActionChip(
+                tooltip: 'Browse ${store.countIn(category)} books in $category',
+                avatar: Icon(
+                  MockBooks.categoryIcons[category],
+                  size: 16,
+                  color: BvColors.navy,
+                ),
+                label: Text('$category · ${store.countIn(category)}'),
+                onPressed: () => store.openBrowse(category: category),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _AboutTeaser extends StatelessWidget {
   const _AboutTeaser();
-
   @override
   Widget build(BuildContext context) => BvCard(
     child: Row(
       children: [
         const BookVerseLogo(size: 44, showName: false),
-
         const SizedBox(width: 14),
-
         const Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -621,7 +571,6 @@ class _AboutTeaser extends StatelessWidget {
             ],
           ),
         ),
-
         TextButton(
           onPressed: () => Navigator.pushNamed(context, '/about'),
           child: const Text('Learn more'),

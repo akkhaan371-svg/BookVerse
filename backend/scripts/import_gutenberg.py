@@ -1,4 +1,4 @@
-"""Import selected Project Gutenberg public-domain source texts into BookVerse.
+﻿"""Import selected Project Gutenberg public-domain source texts into BookVerse.
 
 Run only after catalogue books/categories exist. Check the rights status for the
 countries where BookVerse will operate before publishing. Project Gutenberg
@@ -26,6 +26,46 @@ WORKS = [
 ]
 
 
+
+# BOOKVERSE EXPANDED MANIFEST
+WORKS += [
+    {"book_id": "BV005", "title": "Anna Karenina", "author": "Leo Tolstoy", "gutenberg_id": 1399},
+    {"book_id": "BV013", "title": "The Hound of the Baskervilles", "author": "Arthur Conan Doyle", "gutenberg_id": 2852},
+    {"book_id": "BV014", "title": "The Adventures of Sherlock Holmes", "author": "Arthur Conan Doyle", "gutenberg_id": 1661},
+    {"book_id": "BV018", "title": "The Moonstone", "author": "Wilkie Collins", "gutenberg_id": 155},
+    {"book_id": "BV019", "title": "The Thirty-Nine Steps", "author": "John Buchan", "gutenberg_id": 558},
+    {"book_id": "BV025", "title": "Persuasion", "author": "Jane Austen", "gutenberg_id": 105},
+    {"book_id": "BV026", "title": "Sense and Sensibility", "author": "Jane Austen", "gutenberg_id": 161},
+    {"book_id": "BV027", "title": "Emma", "author": "Jane Austen", "gutenberg_id": 158},
+    {"book_id": "BV028", "title": "North and South", "author": "Elizabeth Gaskell", "gutenberg_id": 4276},
+    {"book_id": "BV032", "title": "The Wonderful Wizard of Oz", "author": "L. Frank Baum", "gutenberg_id": 55},
+    {"book_id": "BV037", "title": "Frankenstein", "author": "Mary Shelley", "gutenberg_id": 84},
+    {"book_id": "BV038", "title": "The Time Machine", "author": "H. G. Wells", "gutenberg_id": 35},
+    {"book_id": "BV039", "title": "The War of the Worlds", "author": "H. G. Wells", "gutenberg_id": 36},
+    {"book_id": "BV067", "title": "Meditations", "author": "Marcus Aurelius", "gutenberg_id": 2680},
+    {"book_id": "BV068", "title": "The Republic", "author": "Plato", "gutenberg_id": 1497},
+    {"book_id": "BV069", "title": "Nicomachean Ethics", "author": "Aristotle", "gutenberg_id": 8438},
+    {"book_id": "BV070", "title": "Beyond Good and Evil", "author": "Friedrich Nietzsche", "gutenberg_id": 4363},
+    {"book_id": "BV084", "title": "As a Man Thinketh", "author": "James Allen", "gutenberg_id": 4507},
+    {"book_id": "BV094", "title": "The Autobiography of Benjamin Franklin", "author": "Benjamin Franklin", "gutenberg_id": 20203},
+    {"book_id": "BV103", "title": "On the Origin of Species", "author": "Charles Darwin", "gutenberg_id": 1228},
+    {"book_id": "BV111", "title": "The Chemical History of a Candle", "author": "Michael Faraday", "gutenberg_id": 14474},
+    {"book_id": "BV116", "title": "Relativity", "author": "Albert Einstein", "gutenberg_id": 30155},
+    {"book_id": "BV145", "title": "The Wealth of Nations", "author": "Adam Smith", "gutenberg_id": 3300},
+    {"book_id": "BV153", "title": "The Prophet", "author": "Kahlil Gibran", "gutenberg_id": 58585},
+    {"book_id": "BV154", "title": "Leaves of Grass", "author": "Walt Whitman", "gutenberg_id": 1322},
+    {"book_id": "BV157", "title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "gutenberg_id": 11},
+    {"book_id": "BV158", "title": "The Tale of Peter Rabbit", "author": "Beatrix Potter", "gutenberg_id": 14838},
+    {"book_id": "BV167", "title": "Democracy and Education", "author": "John Dewey", "gutenberg_id": 852},
+    {"book_id": "BV177", "title": "Around the World in Eighty Days", "author": "Jules Verne", "gutenberg_id": 103},
+]
+WORKS += [
+    {"book_id": "BV006", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "gutenberg_id": 64317},
+    {"book_id": "BV015", "title": "The Mysterious Affair at Styles", "author": "Agatha Christie", "gutenberg_id": 863},
+    {"book_id": "BV016", "title": "The Murder of Roger Ackroyd", "author": "Agatha Christie", "gutenberg_id": 69087},
+    {"book_id": "BV078", "title": "The Interpretation of Dreams", "author": "Sigmund Freud", "gutenberg_id": 66048},
+    {"book_id": "BV090", "title": "The Decline and Fall of the Roman Empire", "author": "Edward Gibbon", "gutenberg_id": 731},
+]
 def fetch_text(gid: int) -> tuple[str, str]:
     urls = [f"https://www.gutenberg.org/cache/epub/{gid}/pg{gid}.txt",
             f"https://www.gutenberg.org/files/{gid}/{gid}-0.txt",
@@ -46,11 +86,8 @@ def fetch_text(gid: int) -> tuple[str, str]:
 def strip_gutenberg_boilerplate(text: str) -> str:
     start = re.search(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*\*\*", text, re.I | re.S)
     end = re.search(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*\*\*", text, re.I | re.S)
-    if start:
-        text = text[start.end():]
-    if end:
-        text = text[:end.start()]
-    return text.replace("\r\n", "\n").strip()
+
+    return text[start.end() if start else 0:end.start() if end else len(text)].replace("\r\n", "\n").strip()
 
 
 
@@ -150,3 +187,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

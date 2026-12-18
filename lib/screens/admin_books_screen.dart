@@ -357,111 +357,434 @@ class _AdminBooksScreenState extends State<AdminBooksScreen> {
     }
   }
 
+  String _priceLabel(dynamic value) {
+    final amount = value is num
+        ? value
+        : num.tryParse(value?.toString() ?? '') ?? 0;
+    return 'PKR ${amount.toStringAsFixed(2)}';
+  }
+
+  Widget _infoChip({
+    required String label,
+    required Color color,
+    required Color background,
+    IconData? icon,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 13, color: color),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stateMessage({
+    required IconData icon,
+    required String title,
+    required String message,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEAF0F8),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Icon(icon, size: 34, color: const Color(0xFF294675)),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF1D2D4F),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFF687386), height: 1.45),
+            ),
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 18),
+              ElevatedButton.icon(
+                onPressed: onAction,
+                icon: const Icon(Icons.refresh),
+                label: Text(actionLabel),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final store = context.watch<BookStore>();
     final busy = _loading || _saving;
+    final pageNumber = (_offset ~/ _limit) + 1;
 
     if (!store.isAdmin) {
       return const Scaffold(
-        body: Center(child: Text('Administrator access required.')),
+        body: Center(
+          child: Text(
+            'Administrator access required.',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Books'),
+        title: const Text(
+          'Manage Books',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: [
           IconButton(
-            tooltip: 'Refresh books',
+            tooltip: 'Refresh book list',
             onPressed: busy ? null : _load,
             icon: const Icon(Icons.refresh),
           ),
+          const SizedBox(width: 6),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: busy ? null : () => _edit(),
         icon: const Icon(Icons.add),
-        label: const Text('Add Book'),
+        label: const Text(
+          'Add Book',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              controller: _search,
-              decoration: InputDecoration(
-                labelText: 'Search title or author',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.search),
-                  onPressed: busy
-                      ? null
-                      : () {
-                          _offset = 0;
-                          _load();
-                        },
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: _search,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (_) {
+                    if (busy) return;
+                    _offset = 0;
+                    _load();
+                  },
+                  decoration: InputDecoration(
+                    hintText: 'Search by book title or author',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _search.text.isEmpty
+                        ? IconButton(
+                            tooltip: 'Search',
+                            onPressed: busy
+                                ? null
+                                : () {
+                                    _offset = 0;
+                                    _load();
+                                  },
+                            icon: const Icon(Icons.arrow_forward),
+                          )
+                        : IconButton(
+                            tooltip: 'Clear search',
+                            onPressed: busy
+                                ? null
+                                : () {
+                                    _search.clear();
+                                    _offset = 0;
+                                    _load();
+                                  },
+                            icon: const Icon(Icons.close),
+                          ),
+                    filled: true,
+                    fillColor: const Color(0xFFF7F8FB),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 15),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: Color(0xFFE1E5EC)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: Color(0xFFE1E5EC)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF35558A),
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
                 ),
-                border: const OutlineInputBorder(),
-              ),
-              onSubmitted: (_) {
-                if (busy) return;
-                _offset = 0;
-                _load();
-              },
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.library_books_outlined,
+                      size: 17,
+                      color: Color(0xFF687386),
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      _search.text.trim().isEmpty
+                          ? 'Books in catalogue'
+                          : 'Search results',
+                      style: const TextStyle(
+                        color: Color(0xFF687386),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      'Page $pageNumber',
+                      style: const TextStyle(
+                        color: Color(0xFF687386),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          if (_saving) const LinearProgressIndicator(),
+          if (_saving) const LinearProgressIndicator(minHeight: 2),
           Expanded(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _error != null
-                ? Center(child: Text(_error!))
+                ? _stateMessage(
+                    icon: Icons.cloud_off_outlined,
+                    title: 'Could not load books',
+                    message:
+                        'Please check your connection and try loading the catalogue again.',
+                    actionLabel: 'Try again',
+                    onAction: _load,
+                  )
                 : _books.isEmpty
-                ? const Center(child: Text('No books found.'))
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 80),
+                ? _stateMessage(
+                    icon: Icons.menu_book_outlined,
+                    title: 'No books found',
+                    message: _search.text.trim().isEmpty
+                        ? 'There are no books on this page yet. Add a book to start building your catalogue.'
+                        : 'Try another title or author, or clear the search to view all books.',
+                    actionLabel: _search.text.isNotEmpty
+                        ? 'Clear search'
+                        : null,
+                    onAction: _search.text.isNotEmpty
+                        ? () {
+                            _search.clear();
+                            _offset = 0;
+                            _load();
+                          }
+                        : null,
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 92),
                     itemCount: _books.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 9),
                     itemBuilder: (context, index) {
                       final book = _books[index];
                       final active = book['is_active'] == true;
+                      final featured = book['featured'] == true;
+                      final title =
+                          book['title']?.toString() ?? 'Untitled book';
+                      final author =
+                          book['author']?.toString() ?? 'Unknown author';
+                      final category = _categoryName(book['category_id']);
+                      final access =
+                          book['access_type']?.toString() ?? 'Not set';
 
                       return Card(
-                        child: ListTile(
-                          leading: const CircleAvatar(
-                            child: Icon(Icons.menu_book),
+                        elevation: 0,
+                        margin: EdgeInsets.zero,
+                        color: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: const BorderSide(color: Color(0xFFE5E8EE)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 13,
                           ),
-                          title: Text(
-                            book['title'].toString(),
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(
-                            '${book['author']}\n'
-                            '${_categoryName(book['category_id'])}'
-                            ' | ${book['access_type']}\n'
-                            'Price: ${book['price']}'
-                            ' | ${active ? "Active" : "Inactive"}'
-                            '${book['featured'] == true ? " | Featured" : ""}',
-                          ),
-                          trailing: PopupMenuButton<String>(
-                            enabled: !busy,
-                            onSelected: (value) {
-                              if (value == 'edit') {
-                                _edit(book);
-                              } else {
-                                _toggleBook(book);
-                              }
-                            },
-                            itemBuilder: (_) => [
-                              const PopupMenuItem(
-                                value: 'edit',
-                                child: Text('Edit Book'),
-                              ),
-                              PopupMenuItem(
-                                value: 'status',
-                                child: Text(
-                                  active ? 'Deactivate' : 'Reactivate',
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 58,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEAF0F8),
+                                  borderRadius: BorderRadius.circular(11),
                                 ),
+                                child: const Icon(
+                                  Icons.menu_book_rounded,
+                                  color: Color(0xFF294675),
+                                  size: 25,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        height: 1.25,
+                                        fontWeight: FontWeight.w800,
+                                        color: Color(0xFF1D2D4F),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      author,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: Color(0xFF596579),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 9),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 6,
+                                      children: [
+                                        _infoChip(
+                                          label: category,
+                                          color: const Color(0xFF42536D),
+                                          background: const Color(0xFFF0F3F8),
+                                        ),
+                                        _infoChip(
+                                          label: active ? 'Active' : 'Inactive',
+                                          color: active
+                                              ? const Color(0xFF18734E)
+                                              : const Color(0xFF9B3D43),
+                                          background: active
+                                              ? const Color(0xFFE7F5ED)
+                                              : const Color(0xFFFBEAEC),
+                                          icon: active
+                                              ? Icons.check_circle_outline
+                                              : Icons.pause_circle_outline,
+                                        ),
+                                        if (featured)
+                                          _infoChip(
+                                            label: 'Featured',
+                                            color: const Color(0xFF8A6417),
+                                            background: const Color(0xFFFFF4D8),
+                                            icon: Icons.star_outline,
+                                          ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 9),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          _priceLabel(book['price']),
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w800,
+                                            color: Color(0xFF1D2D4F),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 9),
+                                        Flexible(
+                                          child: Text(
+                                            access == 'orderOnly'
+                                                ? 'Order only'
+                                                : access == 'preview'
+                                                ? 'Preview'
+                                                : access == 'free'
+                                                ? 'Free reading'
+                                                : access,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: Color(0xFF687386),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              PopupMenuButton<String>(
+                                tooltip: 'Book actions',
+                                enabled: !busy,
+                                onSelected: (value) {
+                                  if (value == 'edit') {
+                                    _edit(book);
+                                  } else {
+                                    _toggleBook(book);
+                                  }
+                                },
+                                itemBuilder: (_) => [
+                                  const PopupMenuItem(
+                                    value: 'edit',
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.edit_outlined, size: 18),
+                                        SizedBox(width: 9),
+                                        Text('Edit book'),
+                                      ],
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'status',
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          active
+                                              ? Icons.visibility_off_outlined
+                                              : Icons.visibility_outlined,
+                                          size: 18,
+                                        ),
+                                        const SizedBox(width: 9),
+                                        Text(
+                                          active ? 'Deactivate' : 'Reactivate',
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -470,31 +793,46 @@ class _AdminBooksScreenState extends State<AdminBooksScreen> {
                     },
                   ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.chevron_left),
-                  onPressed: busy || _offset == 0
-                      ? null
-                      : () {
-                          _offset -= _limit;
-                          _load();
-                        },
-                ),
-                Text('Page ${(_offset ~/ _limit) + 1}'),
-                IconButton(
-                  icon: const Icon(Icons.chevron_right),
-                  onPressed: busy || _books.length < _limit
-                      ? null
-                      : () {
-                          _offset += _limit;
-                          _load();
-                        },
-                ),
-              ],
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              border: Border(top: BorderSide(color: Color(0xFFE8EBF0))),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: 'Previous page',
+                    onPressed: busy || _offset == 0
+                        ? null
+                        : () {
+                            _offset -= _limit;
+                            _load();
+                          },
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Text(
+                    'Page $pageNumber',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF34445F),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Next page',
+                    onPressed: busy || _books.length < _limit
+                        ? null
+                        : () {
+                            _offset += _limit;
+                            _load();
+                          },
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
